@@ -77,6 +77,14 @@ function Hero() {
   return (
     <section id="home" className="cinematic-grid relative flex min-h-[92vh] items-end overflow-hidden border-b border-border pt-28">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent_34%),linear-gradient(to_top,var(--color-background)_0%,transparent_45%)]" />
+      <div aria-hidden className="pointer-events-none absolute -left-10 -top-6 hidden h-[85vh] w-[44vw] overflow-hidden lg:block">
+        <img
+          src={profilePhoto.url}
+          alt=""
+          className="h-full w-full object-cover object-top brightness-[0.45] grayscale"
+          style={{ maskImage: "radial-gradient(120% 100% at 0% 0%, black 20%, transparent 68%)" }}
+        />
+      </div>
         <div className="absolute right-[8%] top-[16%] hidden w-[26vw] max-w-[380px] lg:block">
           <div className="relative border border-border/70 bg-elevated p-2">
             <div className="absolute -bottom-3 -right-3 -z-10 h-full w-full border border-primary/50" />
