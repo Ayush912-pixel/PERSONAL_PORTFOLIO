@@ -8,7 +8,7 @@ import {
   Award,
   BookOpen,
   Braces,
-  Code2 as Code2Icon,
+  Database,
   Database,
   Download,
   Github,
