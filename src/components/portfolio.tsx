@@ -46,8 +46,8 @@ function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#home" className="font-display text-lg font-extrabold tracking-normal text-foreground" aria-label="Portfolio home">
-          DEV<span className="text-primary">FOLIO</span><span className="text-muted-foreground">.</span>
+        <a href="#home" className="font-display text-lg font-extrabold tracking-normal text-foreground" aria-label="Resume home">
+          RES<span className="text-primary">UME</span><span className="text-muted-foreground">.</span>
         </a>
         <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
           {navItems.map((item) => (
