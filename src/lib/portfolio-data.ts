@@ -1,6 +1,6 @@
 export const profile = {
-  name: "Your Name",
-  initials: "YN",
+  name: "Ayush Agarwal",
+  initials: "AA",
   role: "BTech Computer Science Student | Aspiring Software Developer",
   intro:
     "I’m a second-year Computer Science student learning to turn ideas into practical, thoughtful software.",
