@@ -9,7 +9,6 @@ import {
   BookOpen,
   Braces,
   Database,
-  Database,
   Download,
   Github,
   GraduationCap,
