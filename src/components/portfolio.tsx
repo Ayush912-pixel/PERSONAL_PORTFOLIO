@@ -1,3 +1,4 @@
+import profilePhoto from "@/assets/profile-photo.jpg.asset.json";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDown,
@@ -7,7 +8,6 @@ import {
   Award,
   BookOpen,
   Braces,
-  Code2,
   Database,
   Download,
   Github,
@@ -77,11 +77,15 @@ function Hero() {
   return (
     <section id="home" className="cinematic-grid relative flex min-h-[92vh] items-end overflow-hidden border-b border-border pt-28">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent_34%),linear-gradient(to_top,var(--color-background)_0%,transparent_45%)]" />
-      <div className="absolute right-[8%] top-[18%] hidden aspect-square w-[34vw] max-w-[460px] items-center justify-center border border-border/70 lg:flex">
-        <div className="absolute inset-[8%] border border-primary/40" />
-        <div className="font-display text-[12vw] font-extrabold leading-none text-elevated xl:text-[10rem]">{profile.initials}</div>
-        <Code2 className="absolute bottom-8 right-8 size-10 text-primary" />
-      </div>
+        <div className="absolute right-[8%] top-[16%] hidden w-[26vw] max-w-[380px] lg:block">
+          <div className="relative border border-border/70 bg-elevated p-2">
+            <div className="absolute -bottom-3 -right-3 -z-10 h-full w-full border border-primary/50" />
+            <img src={profilePhoto.url} alt={`Portrait of ${profile.name}`} className="aspect-[4/5] w-full object-cover" />
+            <div className="absolute bottom-0 left-0 bg-primary px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-foreground">
+              {profile.initials}
+            </div>
+          </div>
+        </div>
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl reveal">
           <div className="mb-6 inline-flex items-center gap-2 border border-border bg-elevated/80 px-3 py-2 text-xs font-semibold text-muted-foreground">
