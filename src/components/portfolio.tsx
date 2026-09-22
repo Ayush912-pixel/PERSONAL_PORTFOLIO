@@ -1,3 +1,4 @@
+import profilePhoto from "@/assets/profile-photo.jpg.asset.json";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDown,
@@ -7,7 +8,7 @@ import {
   Award,
   BookOpen,
   Braces,
-  Code2,
+  Code2 as Code2Icon,
   Database,
   Download,
   Github,
