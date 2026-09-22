@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
         name: "description",
         content: "Portfolio of a second-year BTech Computer Science student interested in software and web development.",
       },
-      { property: "og:title", content: "Your Name — Computer Science Student Portfolio" },
+      { property: "og:title", content: "Ayush Agarwal — Computer Science Student Portfolio" },
       {
         property: "og:description",
         content: "Explore my skills, projects, education, certificates, and resume for internship opportunities.",
