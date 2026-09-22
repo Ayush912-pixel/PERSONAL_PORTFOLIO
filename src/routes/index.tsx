@@ -4,7 +4,7 @@ import { Portfolio } from "@/components/portfolio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your Name — Computer Science Student Portfolio" },
+      { title: "Ayush Agarwal — Computer Science Student Portfolio" },
       {
         name: "description",
         content: "Portfolio of a second-year BTech Computer Science student interested in software and web development.",
