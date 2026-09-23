@@ -4,7 +4,7 @@ export const profile = {
   role: "BTech Computer Science Student | Aspiring Software Developer",
   intro:
     "I’m a second-year Computer Science student learning to turn ideas into practical, thoughtful software.",
-  email: "your.email@example.com",
+  email: "ayush17536@gmail.com",
   linkedin: "https://www.linkedin.com/in/ayush-agarwal17532",
   github: "https://github.com/Ayush912-pixel",
   resume: "/resume-placeholder.pdf",
