@@ -6,7 +6,7 @@ export const profile = {
     "I’m a second-year Computer Science student learning to turn ideas into practical, thoughtful software.",
   email: "your.email@example.com",
   linkedin: "https://www.linkedin.com/in/ayush-agarwal17532",
-  github: "https://github.com/your-username",
+  github: "https://github.com/Ayush912-pixel",
   resume: "/resume-placeholder.pdf",
 };
 
