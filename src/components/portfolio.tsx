@@ -77,14 +77,6 @@ function Hero() {
   return (
     <section id="home" className="cinematic-grid relative flex min-h-[92vh] items-end overflow-hidden border-b border-border pt-28">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent_34%),linear-gradient(to_top,var(--color-background)_0%,transparent_45%)]" />
-      <div aria-hidden className="pointer-events-none absolute -left-10 -top-6 hidden h-[85vh] w-[44vw] overflow-hidden lg:block">
-        <img
-          src={profilePhoto.url}
-          alt=""
-          className="h-full w-full object-cover object-top brightness-[0.45] grayscale"
-          style={{ maskImage: "radial-gradient(120% 100% at 0% 0%, black 20%, transparent 68%)" }}
-        />
-      </div>
         <div className="absolute right-[8%] top-[16%] hidden w-[26vw] max-w-[380px] lg:block">
           <div className="relative border border-border/70 bg-elevated p-2">
             <div className="absolute -bottom-3 -right-3 -z-10 h-full w-full border border-primary/50" />
@@ -94,7 +86,7 @@ function Hero() {
             </div>
           </div>
         </div>
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
+      <div className="relative z-[2] mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl reveal">
           <div className="mb-6 inline-flex items-center gap-2 border border-border bg-elevated/80 px-3 py-2 text-xs font-semibold text-muted-foreground">
             <span className="size-2 bg-primary" /> OPEN TO INTERNSHIP OPPORTUNITIES
@@ -118,7 +110,7 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="border-b border-border bg-stage py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading kicker="Profile" title="About me" />
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr]">
           <div>
@@ -151,7 +143,7 @@ function About() {
 function Skills() {
   return (
     <section id="skills" className="border-b border-border py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading kicker="Toolkit" title="Skills I’m learning" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {skills.map((skill) => (
@@ -186,7 +178,7 @@ function Projects() {
   const scroll = (direction: number) => rowRef.current?.scrollBy({ left: direction * 380, behavior: "smooth" });
   return (
     <section id="projects" className="border-b border-border bg-stage py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading kicker="Selected work" title="Projects in progress" action={<div className="hidden gap-2 sm:flex"><Button variant="outline" size="icon" onClick={() => scroll(-1)} aria-label="Previous projects"><ArrowLeft /></Button><Button variant="outline" size="icon" onClick={() => scroll(1)} aria-label="Next projects"><ArrowRight /></Button></div>} />
         <div ref={rowRef} className="no-scrollbar edge-fade flex snap-x gap-4 overflow-x-auto px-[2px] py-2">
           {projects.map((project) => (
@@ -213,7 +205,7 @@ function Projects() {
 function Certificates() {
   return (
     <section id="certificates" className="border-b border-border py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading kicker="Continuous learning" title="Certificates" />
         <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-3">
           {certificates.map((certificate, index) => (
@@ -234,7 +226,7 @@ function Certificates() {
 function Resume() {
   return (
     <section id="resume" className="border-b border-border bg-stage py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading kicker="At a glance" title="Resume" />
         <div className="grid gap-px overflow-hidden border border-border bg-border lg:grid-cols-[0.8fr_1.2fr]">
           <div className="bg-primary p-7 sm:p-10">
@@ -269,7 +261,7 @@ function Contact() {
   };
   return (
     <section id="contact" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading kicker="Let’s connect" title="Start a conversation" />
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
@@ -292,12 +284,26 @@ function Contact() {
   );
 }
 
+function PhotoShadow() {
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[1] w-[46vw] max-w-[560px] overflow-hidden">
+      <img
+        src={profilePhoto.url}
+        alt=""
+        className="h-full w-full object-cover object-top brightness-[0.35] grayscale opacity-90"
+        style={{ maskImage: "radial-gradient(115% 100% at 0% 0%, black 12%, transparent 62%)" }}
+      />
+    </div>
+  );
+}
+
 export function Portfolio() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground">
+      <PhotoShadow />
       <Header />
       <main><Hero /><About /><Skills /><Projects /><Certificates /><Resume /><Contact /></main>
-      <footer className="border-t border-border py-8"><div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"><span>© 2026 {profile.name}. Built for what’s next.</span><a href="#home" className="flex items-center gap-2 transition-colors hover:text-foreground">BACK TO TOP <ArrowUpRight className="size-3" /></a></div></footer>
+      <footer className="border-t border-border py-8"><div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"><span>© 2026 {profile.name}. Built for what’s next.</span><a href="#home" className="flex items-center gap-2 transition-colors hover:text-foreground">BACK TO TOP <ArrowUpRight className="size-3" /></a></div></footer>
     </div>
   );
 }
