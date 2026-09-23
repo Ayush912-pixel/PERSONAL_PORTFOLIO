@@ -76,30 +76,40 @@ function Header() {
 function Hero() {
   return (
     <section id="home" className="cinematic-grid relative flex min-h-[92vh] items-end overflow-hidden border-b border-border pt-28">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent_34%),linear-gradient(to_top,var(--color-background)_0%,transparent_45%)]" />
-      <div aria-hidden className="pointer-events-none absolute -left-10 -top-6 h-[85vh] w-[80vw] max-w-[560px] overflow-hidden sm:w-[55vw] lg:w-[44vw]">
+      {/* Dark cinematic background with subtle red/primary glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_42%,color-mix(in_oklab,var(--color-primary)_20%,transparent),transparent_50%),linear-gradient(to_top,var(--color-background)_0%,transparent_55%)]" />
+      <div className="pointer-events-none absolute right-[10%] top-[18%] h-[480px] w-[480px] rounded-full bg-primary/15 blur-[100px]" />
+
+      {/* Seamlessly integrated cinematic portrait on the right side - no box, no frame, no AA badge */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 bottom-0 top-16 z-[1] flex items-end justify-end overflow-hidden w-full sm:w-[75vw] md:w-[60vw] lg:w-[48vw] xl:w-[42vw] max-w-[720px] opacity-40 sm:opacity-90 lg:opacity-100"
+      >
         <img
           src={profilePhoto.url}
-          alt=""
-          className="h-full w-full object-cover object-top brightness-[0.55] grayscale"
-          style={{ maskImage: "radial-gradient(120% 100% at 0% 0%, black 25%, transparent 70%)" }}
+          alt={`Portrait of ${profile.name}`}
+          className="h-[75vh] sm:h-[82vh] md:h-[88vh] lg:h-[94vh] max-h-[860px] w-auto max-w-none object-contain object-bottom select-none"
+          style={{
+            maskImage:
+              "linear-gradient(to top, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to right, transparent 0%, black 18%, black 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to top, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to right, transparent 0%, black 18%, black 100%)",
+            maskComposite: "intersect",
+            WebkitMaskComposite: "destination-in",
+          }}
         />
       </div>
-      <div className="absolute right-[8%] top-[16%] hidden w-[26vw] max-w-[380px] lg:block">
-          <div className="relative border border-border/70 bg-elevated p-2">
-            <div className="absolute -bottom-3 -right-3 -z-10 h-full w-full border border-primary/50" />
-            <img src={profilePhoto.url} alt={`Portrait of ${profile.name}`} className="aspect-[4/5] w-full object-cover" />
-            <div className="absolute bottom-0 left-0 bg-primary px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-primary-foreground">
-              {profile.initials}
-            </div>
-          </div>
-        </div>
+
+      {/* Subtle smooth dark gradient on the left providing clean, shaded readability for hero text */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-background via-background/90 to-transparent sm:w-4/5 lg:w-3/5" />
+
+      {/* Clean space on the left for hero text and actions */}
       <div className="relative z-[2] mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl reveal">
           <div className="mb-6 inline-flex items-center gap-2 border border-border bg-elevated/80 px-3 py-2 text-xs font-semibold text-muted-foreground">
             <span className="size-2 bg-primary" /> OPEN TO INTERNSHIP OPPORTUNITIES
           </div>
-          <p className="mb-2 text-sm font-bold uppercase tracking-widest text-primary">Hello, I’m</p>
+          <p className="mb-2 text-sm font-bold uppercase tracking-widest text-primary">HELLO, I’M</p>
           <h1 className="font-display text-6xl font-extrabold leading-[0.95] tracking-normal text-foreground sm:text-7xl lg:text-8xl">{profile.name}</h1>
           <p className="mt-6 max-w-2xl font-display text-xl font-semibold leading-snug text-foreground sm:text-2xl">{profile.role}</p>
           <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">{profile.intro}</p>
