@@ -77,7 +77,15 @@ function Hero() {
   return (
     <section id="home" className="cinematic-grid relative flex min-h-[92vh] items-end overflow-hidden border-b border-border pt-28">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,color-mix(in_oklab,var(--color-primary)_14%,transparent),transparent_34%),linear-gradient(to_top,var(--color-background)_0%,transparent_45%)]" />
-        <div className="absolute right-[8%] top-[16%] hidden w-[26vw] max-w-[380px] lg:block">
+      <div aria-hidden className="pointer-events-none absolute -left-10 -top-6 h-[85vh] w-[80vw] max-w-[560px] overflow-hidden sm:w-[55vw] lg:w-[44vw]">
+        <img
+          src={profilePhoto.url}
+          alt=""
+          className="h-full w-full object-cover object-top brightness-[0.55] grayscale"
+          style={{ maskImage: "radial-gradient(120% 100% at 0% 0%, black 25%, transparent 70%)" }}
+        />
+      </div>
+      <div className="absolute right-[8%] top-[16%] hidden w-[26vw] max-w-[380px] lg:block">
           <div className="relative border border-border/70 bg-elevated p-2">
             <div className="absolute -bottom-3 -right-3 -z-10 h-full w-full border border-primary/50" />
             <img src={profilePhoto.url} alt={`Portrait of ${profile.name}`} className="aspect-[4/5] w-full object-cover" />
@@ -284,23 +292,9 @@ function Contact() {
   );
 }
 
-function PhotoShadow() {
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[1] w-[46vw] max-w-[560px] overflow-hidden">
-      <img
-        src={profilePhoto.url}
-        alt=""
-        className="h-full w-full object-cover object-top brightness-[0.35] grayscale opacity-90"
-        style={{ maskImage: "radial-gradient(115% 100% at 0% 0%, black 12%, transparent 62%)" }}
-      />
-    </div>
-  );
-}
-
 export function Portfolio() {
   return (
     <div className="relative min-h-screen bg-background text-foreground">
-      <PhotoShadow />
       <Header />
       <main><Hero /><About /><Skills /><Projects /><Certificates /><Resume /><Contact /></main>
       <footer className="border-t border-border py-8"><div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"><span>© 2026 {profile.name}. Built for what’s next.</span><a href="#home" className="flex items-center gap-2 transition-colors hover:text-foreground">BACK TO TOP <ArrowUpRight className="size-3" /></a></div></footer>
