@@ -85,7 +85,7 @@ function Hero() {
       <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-background via-background/90 to-transparent sm:w-4/5 lg:w-3/5" />
 
       {/* Clean space on the left for hero text and actions */}
-      <div className="relative z-[2] mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
+      <div className="relative z-[2] mx-auto flex w-full max-w-7xl items-end justify-between gap-10 px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl reveal">
           <div className="mb-6 inline-flex items-center gap-2 border border-border bg-elevated/80 px-3 py-2 text-xs font-semibold text-muted-foreground">
             <span className="size-2 bg-primary" /> OPEN TO INTERNSHIP OPPORTUNITIES
@@ -283,27 +283,6 @@ function Contact() {
   );
 }
 
-function PhotoShadow() {
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[2] w-[72vw] max-w-[640px] select-none sm:w-[54vw] lg:w-[46vw]">
-      <img
-        src={profilePhoto.url}
-        alt=""
-        className="h-full w-full object-cover object-[26%_top] opacity-75 grayscale brightness-[0.5] contrast-125 blur-[1px]"
-        style={{
-          maskImage:
-            "radial-gradient(125% 100% at 16% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
-          WebkitMaskImage:
-            "radial-gradient(125% 100% at 16% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
-          maskComposite: "intersect",
-          WebkitMaskComposite: "destination-in",
-        }}
-      />
-      {/* Dark veil so the photo melts into the theme instead of looking pasted on */}
-      <div className="absolute inset-0 bg-background/20" />
-    </div>
-  );
-}
 
 export function Portfolio() {
   return (
