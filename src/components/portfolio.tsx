@@ -1,4 +1,4 @@
-import profilePhoto from "@/assets/profile-photo.jpg.asset.json";
+import profilePhoto from "@/assets/profile-photo-new.jpg.asset.json";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDown,
@@ -80,25 +80,6 @@ function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_42%,color-mix(in_oklab,var(--color-primary)_20%,transparent),transparent_50%),linear-gradient(to_top,var(--color-background)_0%,transparent_55%)]" />
       <div className="pointer-events-none absolute right-[10%] top-[18%] h-[480px] w-[480px] rounded-full bg-primary/15 blur-[100px]" />
 
-      {/* Seamlessly integrated cinematic portrait on the right side - no box, no frame, no AA badge */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-0 bottom-0 top-16 z-[1] flex items-end justify-end overflow-hidden w-full sm:w-[75vw] md:w-[60vw] lg:w-[48vw] xl:w-[42vw] max-w-[720px] opacity-40 sm:opacity-90 lg:opacity-100"
-      >
-        <img
-          src={profilePhoto.url}
-          alt={`Portrait of ${profile.name}`}
-          className="h-[75vh] sm:h-[82vh] md:h-[88vh] lg:h-[94vh] max-h-[860px] w-auto max-w-none object-contain object-bottom select-none"
-          style={{
-            maskImage:
-              "linear-gradient(to top, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to right, transparent 0%, black 18%, black 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to top, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to right, transparent 0%, black 18%, black 100%)",
-            maskComposite: "intersect",
-            WebkitMaskComposite: "destination-in",
-          }}
-        />
-      </div>
 
       {/* Subtle smooth dark gradient on the left providing clean, shaded readability for hero text */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-background via-background/90 to-transparent sm:w-4/5 lg:w-3/5" />
