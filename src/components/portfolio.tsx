@@ -285,22 +285,22 @@ function Contact() {
 
 function PhotoShadow() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[1] w-[70vw] max-w-[620px] select-none sm:w-[52vw] lg:w-[44vw]">
+    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[2] w-[72vw] max-w-[640px] select-none sm:w-[54vw] lg:w-[46vw]">
       <img
         src={profilePhoto.url}
         alt=""
-        className="h-full w-full object-cover object-[28%_top] opacity-60 grayscale brightness-[0.38] contrast-125 blur-[2px]"
+        className="h-full w-full object-cover object-[26%_top] opacity-75 grayscale brightness-[0.5] contrast-125 blur-[1px]"
         style={{
           maskImage:
-            "radial-gradient(115% 95% at 0% 30%, black 0%, black 30%, transparent 72%), linear-gradient(to top, transparent 0%, black 18%)",
+            "radial-gradient(125% 100% at 16% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
           WebkitMaskImage:
-            "radial-gradient(115% 95% at 0% 30%, black 0%, black 30%, transparent 72%), linear-gradient(to top, transparent 0%, black 18%)",
+            "radial-gradient(125% 100% at 16% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
           maskComposite: "intersect",
           WebkitMaskComposite: "destination-in",
         }}
       />
       {/* Dark veil so the photo melts into the theme instead of looking pasted on */}
-      <div className="absolute inset-0 bg-background/35" />
+      <div className="absolute inset-0 bg-background/20" />
     </div>
   );
 }
