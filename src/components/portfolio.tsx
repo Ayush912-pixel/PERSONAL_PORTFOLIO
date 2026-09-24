@@ -1,5 +1,5 @@
 import profilePhoto from "@/assets/profile-photo.jpg.asset.json";
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -77,33 +77,65 @@ function Hero() {
   return (
     <section id="home" className="cinematic-grid relative flex min-h-[92vh] items-end overflow-hidden border-b border-border pt-28">
       {/* Dark cinematic background with subtle red/primary glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_42%,color-mix(in_oklab,var(--color-primary)_20%,transparent),transparent_50%),linear-gradient(to_top,var(--color-background)_0%,transparent_55%)]" />
-      <div className="pointer-events-none absolute right-[10%] top-[18%] h-[480px] w-[480px] rounded-full bg-primary/15 blur-[100px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_42%,color-mix(in_oklab,var(--color-primary)_24%,transparent),transparent_52%),linear-gradient(to_top,var(--color-background)_0%,transparent_50%)]" />
+      <div className="pointer-events-none absolute right-[10%] top-[18%] h-[500px] w-[500px] rounded-full bg-primary/20 blur-[110px]" />
 
+      {/* Full-bleed Profile Photo on the Right matching the original layout */}
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 z-0 flex items-end justify-end select-none overflow-hidden opacity-40 sm:opacity-85 lg:opacity-100 sm:right-[2%] lg:right-[4%] xl:right-[8%] 2xl:right-[12%]"
+        aria-hidden
+      >
+        <img
+          src={profilePhoto.url}
+          alt="Ayush Agarwal"
+          className="h-[95vh] sm:h-[110%] lg:h-[125%] max-h-[1050px] w-auto max-w-none object-contain object-bottom filter contrast-[1.04] brightness-[0.98]"
+        />
+      </div>
 
       {/* Subtle smooth dark gradient on the left providing clean, shaded readability for hero text */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-background via-background/90 to-transparent sm:w-4/5 lg:w-3/5" />
 
-      {/* Clean space on the left for hero text and actions */}
-      <div className="relative z-[2] mx-auto flex w-full max-w-7xl items-end justify-between gap-10 px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
+      {/* Hero content on the left */}
+      <div className="relative z-[2] mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl reveal">
+          <div className="mb-6 inline-flex items-center gap-2 border border-border bg-elevated/80 px-3 py-2 text-xs font-semibold text-muted-foreground">
+            <span className="size-2 bg-primary" /> OPEN TO INTERNSHIP OPPORTUNITIES
+          </div>
           <p className="mb-2 text-sm font-bold uppercase tracking-widest text-primary">HELLO, I’M</p>
-          <h1 className="font-display text-6xl font-extrabold leading-[0.95] tracking-normal text-foreground sm:text-7xl lg:text-8xl">{profile.name}</h1>
-          <p className="mt-6 max-w-2xl font-display text-xl font-semibold leading-snug text-foreground sm:text-2xl">{profile.role}</p>
-          <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">{profile.intro}</p>
+          <h1 className="font-display text-6xl font-extrabold leading-[0.95] tracking-normal text-foreground sm:text-7xl lg:text-8xl">
+            {profile.name}
+          </h1>
+          <p className="mt-6 max-w-2xl font-display text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+            {profile.role}
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
+            {profile.intro}
+          </p>
           <div className="mt-8 flex flex-wrap gap-3 reveal reveal-delay">
-            <Button asChild size="lg"><a href="#projects"><Play className="fill-current" /> View My Projects</a></Button>
-            <Button asChild variant="secondary" size="lg"><a href={profile.resume} download><Download /> Download Resume</a></Button>
-            <Button asChild variant="outline" size="lg"><a href="#contact"><Mail /> Contact Me</a></Button>
+            <Button asChild size="lg">
+              <a href="#projects">
+                <Play className="fill-current" /> View My Projects
+              </a>
+            </Button>
+            <Button asChild variant="secondary" size="lg">
+              <a href={profile.resume} download>
+                <Download /> Download Resume
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <a href="#contact">
+                <Mail /> Contact Me
+              </a>
+            </Button>
           </div>
         </div>
-        {/* Framed portrait on the right with a red offset border and initials badge */}
-        <div className="relative hidden shrink-0 pb-6 lg:block">
-          <div className="absolute -left-3 -top-3 h-full w-full border-2 border-primary" aria-hidden />
-          <img src={profilePhoto.url} alt="Ayush Agarwal" className="relative h-[420px] w-[340px] object-cover object-top" />
-          <div className="absolute -bottom-5 -right-5 flex size-16 items-center justify-center border border-border bg-background font-display text-xl font-extrabold text-primary">AA</div>
-        </div>
-        <a href="#about" className="absolute bottom-5 right-8 hidden items-center gap-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground sm:flex">SCROLL TO EXPLORE <ArrowDown className="size-4" /></a>
+
+        <a
+          href="#about"
+          className="absolute bottom-5 right-8 hidden items-center gap-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground sm:flex"
+        >
+          SCROLL TO EXPLORE <ArrowDown className="size-4" />
+        </a>
       </div>
     </section>
   );
