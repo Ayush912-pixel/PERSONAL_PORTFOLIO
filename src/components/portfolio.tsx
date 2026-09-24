@@ -100,6 +100,12 @@ function Hero() {
             <Button asChild variant="outline" size="lg"><a href="#contact"><Mail /> Contact Me</a></Button>
           </div>
         </div>
+        {/* Framed portrait on the right with a red offset border and initials badge */}
+        <div className="relative hidden shrink-0 pb-6 lg:block">
+          <div className="absolute -left-3 -top-3 h-full w-full border-2 border-primary" aria-hidden />
+          <img src={profilePhoto.url} alt="Ayush Agarwal" className="relative h-[420px] w-[340px] object-cover object-top" />
+          <div className="absolute -bottom-5 -right-5 flex size-16 items-center justify-center border border-border bg-background font-display text-xl font-extrabold text-primary">AA</div>
+        </div>
         <a href="#about" className="absolute bottom-5 right-8 hidden items-center gap-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground sm:flex">SCROLL TO EXPLORE <ArrowDown className="size-4" /></a>
       </div>
     </section>
@@ -287,7 +293,6 @@ function Contact() {
 export function Portfolio() {
   return (
     <div className="relative min-h-screen bg-background text-foreground">
-      <PhotoShadow />
       <Header />
       <main><Hero /><About /><Skills /><Projects /><Certificates /><Resume /><Contact /></main>
       <footer className="border-t border-border py-8"><div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"><span>© 2026 {profile.name}. Built for what’s next.</span><a href="#home" className="flex items-center gap-2 transition-colors hover:text-foreground">BACK TO TOP <ArrowUpRight className="size-3" /></a></div></footer>
