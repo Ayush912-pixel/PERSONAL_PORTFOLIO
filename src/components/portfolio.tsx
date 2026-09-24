@@ -1,4 +1,4 @@
-import profilePhoto from "@/assets/profile-photo-new.jpg.asset.json";
+import profilePhoto from "@/assets/profile-photo.jpg.asset.json";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDown,
@@ -87,9 +87,6 @@ function Hero() {
       {/* Clean space on the left for hero text and actions */}
       <div className="relative z-[2] mx-auto flex w-full max-w-7xl items-end justify-between gap-10 px-5 pb-16 sm:px-8 sm:pb-20 lg:pb-24">
         <div className="max-w-3xl reveal">
-          <div className="mb-6 inline-flex items-center gap-2 border border-border bg-elevated/80 px-3 py-2 text-xs font-semibold text-muted-foreground">
-            <span className="size-2 bg-primary" /> OPEN TO INTERNSHIP OPPORTUNITIES
-          </div>
           <p className="mb-2 text-sm font-bold uppercase tracking-widest text-primary">HELLO, I’M</p>
           <h1 className="font-display text-6xl font-extrabold leading-[0.95] tracking-normal text-foreground sm:text-7xl lg:text-8xl">{profile.name}</h1>
           <p className="mt-6 max-w-2xl font-display text-xl font-semibold leading-snug text-foreground sm:text-2xl">{profile.role}</p>
@@ -208,17 +205,98 @@ function Projects() {
 }
 
 function Certificates() {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const checkScroll = useCallback(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 2);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    checkScroll();
+    el.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      el.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [checkScroll]);
+
+  const scroll = (direction: number) => {
+    const el = rowRef.current;
+    if (!el) return;
+    const card = el.querySelector("article");
+    const amount = card ? card.clientWidth + 16 : 380;
+    el.scrollBy({ left: direction * amount, behavior: "smooth" });
+  };
+
   return (
     <section id="certificates" className="border-b border-border py-20 sm:py-28">
       <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading kicker="Continuous learning" title="Certificates" />
-        <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-3">
+        <SectionHeading
+          kicker="Continuous learning"
+          title="Certificates"
+          action={
+            <div className="flex shrink-0 items-center gap-2">
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => scroll(-1)}
+                disabled={!canScrollLeft}
+                aria-label="Previous certificates"
+                className="h-9 w-9 rounded-md border border-border bg-background/80 text-foreground transition-all hover:bg-accent disabled:pointer-events-none disabled:opacity-30"
+              >
+                <ArrowLeft className="size-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={() => scroll(1)}
+                disabled={!canScrollRight}
+                aria-label="Next certificates"
+                className="h-9 w-9 rounded-md border border-border bg-background/80 text-foreground transition-all hover:bg-accent disabled:pointer-events-none disabled:opacity-30"
+              >
+                <ArrowRight className="size-4" />
+              </Button>
+            </div>
+          }
+        />
+        <div ref={rowRef} className="no-scrollbar flex snap-x scroll-smooth gap-4 overflow-x-auto pb-3">
           {certificates.map((certificate, index) => (
             <article key={index} className="w-[78vw] max-w-sm shrink-0 snap-start border border-border bg-card p-6 transition-colors hover:border-primary/60">
               <div className="mb-10 flex items-center justify-between"><Award className="size-8 text-primary" /><span className="text-5xl font-extrabold text-muted/50">0{index + 1}</span></div>
               <h3 className="font-display text-lg font-bold text-foreground">{certificate.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{certificate.organization} · {certificate.date}</p>
-              <Button variant="ghost" size="sm" className="mt-5 px-0" disabled>View certificate <ArrowUpRight /></Button>
+              <div className="mt-5 flex items-center justify-between gap-3">
+                {certificate.url ? (
+                  <Button asChild variant="ghost" size="sm" className="px-0">
+                    <a href={certificate.url} target="_blank" rel="noreferrer">
+                      View certificate <ArrowUpRight />
+                    </a>
+                  </Button>
+                ) : (
+                  <Button variant="ghost" size="sm" className="px-0" disabled>
+                    View certificate <ArrowUpRight />
+                  </Button>
+                )}
+                {certificate.credentialUrl && (
+                  <a
+                    href={certificate.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    Verify Credential <ArrowUpRight className="size-3.5" />
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>

@@ -53,8 +53,46 @@ export const projects = [
   },
 ];
 
-export const certificates = [
-  { title: "Add your certificate", organization: "Issuing organization", date: "Month Year" },
-  { title: "Add your certificate", organization: "Issuing organization", date: "Month Year" },
-  { title: "Add your certificate", organization: "Issuing organization", date: "Month Year" },
+export interface Certificate {
+  title: string;
+  organization: string;
+  date: string;
+  url?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+}
+
+export const certificates: Certificate[] = [
+  {
+    title: "C Programming",
+    organization: "GUVI",
+    date: "December 2025",
+    url: "https://www.guvi.in/share-certificate/670VquJ601x10Q9R44",
+    credentialId: "670VquJ601x10Q9R44",
+    credentialUrl: "https://www.guvi.in/verify-certificate?id=670VquJ601x10Q9R44",
+  },
+  {
+    title: "OOPS using C++",
+    organization: "GUVI",
+    date: "March 2026",
+    url: "https://www.guvi.in/share-certificate/10B450c46473oEdt57",
+    credentialId: "10B450c46473oEdt57",
+    credentialUrl: "https://www.guvi.in/verify-certificate?id=10B450c46473oEdt57",
+  },
+  {
+    title: "Java for Beginners",
+    organization: "GUVI",
+    date: "September 2026",
+    url: "https://www.guvi.in/share-certificate/40fd700o1611lC9c3M",
+    credentialId: "40fd700o1611lC9c3M",
+    credentialUrl: "https://www.guvi.in/verify-certificate?id=40fd700o1611lC9c3M",
+  },
+  {
+    title: "Database Management System - Mastering MySQL",
+    organization: "GUVI",
+    date: "September 2026",
+    url: "https://www.guvi.in/share-certificate/e791d08I1N9AVH3140",
+    credentialId: "e791d08I1N9AVH3140",
+    credentialUrl: "https://www.guvi.in/verify-certificate?id=e791d08I1N9AVH3140",
+  },
 ];
