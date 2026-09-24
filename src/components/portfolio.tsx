@@ -285,16 +285,16 @@ function Contact() {
 
 function PhotoShadow() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-y-0 left-0 z-[2] w-[72vw] max-w-[640px] select-none sm:w-[54vw] lg:w-[46vw]">
+    <div aria-hidden className="pointer-events-none fixed inset-y-0 right-0 z-[2] w-[72vw] max-w-[640px] select-none sm:w-[54vw] lg:w-[46vw]">
       <img
         src={profilePhoto.url}
         alt=""
         className="h-full w-full object-cover object-[26%_top] opacity-75 grayscale brightness-[0.5] contrast-125 blur-[1px]"
         style={{
           maskImage:
-            "radial-gradient(125% 100% at 16% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
+            "radial-gradient(125% 100% at 84% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
           WebkitMaskImage:
-            "radial-gradient(125% 100% at 16% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
+            "radial-gradient(125% 100% at 84% 26%, black 0%, black 42%, transparent 78%), linear-gradient(to top, transparent 0%, black 20%)",
           maskComposite: "intersect",
           WebkitMaskComposite: "destination-in",
         }}
