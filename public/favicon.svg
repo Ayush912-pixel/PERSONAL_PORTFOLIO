@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
-  <!-- Subtle dark cinematic container with rounded corners and border -->
-  <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="#141113" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1"/>
-  <!-- Ambient subtle red spotlight in background -->
-  <circle cx="26" cy="20" r="10" fill="#E11D48" opacity="0.22" filter="blur(6px)"/>
-  
-  <!-- First 'A' - Crisp White Geometric Monogram -->
-  <path d="M5.5 31L12.4 9H15.6L22.5 31H18.7L17.2 26.2H10.8L9.3 31H5.5ZM11.8 22.8H16.2L14 15.6L11.8 22.8Z" fill="#F8FAFC"/>
-  
-  <!-- Second 'A' - Crisp White with Red Accent -->
-  <path d="M17.5 31L24.4 9H27.6L34.5 31H30.7L29.2 26.2H22.8L21.3 31H17.5ZM23.8 22.8H28.2L26 15.6L23.8 22.8Z" fill="#F8FAFC"/>
-  
-  <!-- Signature Geometric Red Accent Crossbar on Second 'A' -->
-  <rect x="22.2" y="22.2" width="6.6" height="3.2" rx="1.2" fill="#E11D48"/>
-  
-  <!-- Subtle Red Accent Dot at Second Apex -->
-  <circle cx="26" cy="9" r="1.4" fill="#E11D48"/>
+  <!-- Clean light container with subtle border -->
+  <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <!-- First 'A' - Deep Slate Geometric Monogram -->
+  <path d="M5.5 31L12.4 9H15.6L22.5 31H18.7L17.2 26.2H10.8L9.3 31H5.5ZM11.8 22.8H16.2L14 15.6L11.8 22.8Z" fill="#0F172A"/>
+  <!-- Second 'A' - Deep Slate with Indigo Accent -->
+  <path d="M17.5 31L24.4 9H27.6L34.5 31H30.7L29.2 26.2H22.8L21.3 31H17.5ZM23.8 22.8H28.2L26 15.6L23.8 22.8Z" fill="#0F172A"/>
+  <!-- Restrained Indigo Accent Crossbar on Second 'A' -->
+  <rect x="22.2" y="22.2" width="6.6" height="3.2" rx="1.2" fill="#3730A3"/>
+  <!-- Subtle Indigo Accent Dot at Second Apex -->
+  <circle cx="26" cy="9" r="1.4" fill="#3730A3"/>
 </svg>

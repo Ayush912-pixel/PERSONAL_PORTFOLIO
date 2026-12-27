@@ -1,26 +1,75 @@
 export const profile = {
   name: "Ayush Agarwal",
   initials: "AA",
-  role: "Aspiring Software Developer",
+  role: "B.Tech Computer Science Student · Aspiring Software Developer",
   intro:
-    "I’m a second-year Computer Science student learning to turn ideas into practical, thoughtful software.",
+    "I’m a second-year Computer Science student focused on programming fundamentals, backend development, and building practical software.",
   email: "ayush17536@gmail.com",
   linkedin: "https://www.linkedin.com/in/ayush-agarwal17532",
   github: "https://github.com/Ayush912-pixel",
   resume: "/resume-placeholder.pdf",
 };
 
-export const skills = [
-  { name: "C", group: "Programming", mark: "C" },
-  { name: "C++", group: "Programming", mark: "C+" },
-  { name: "Java", group: "Programming", mark: "J" },
-  { name: "Python", group: "Programming", mark: "Py" },
-  { name: "MySQL", group: "Database", mark: "SQL" },
-  { name: "HTML", group: "Web", mark: "<>" },
-  { name: "CSS", group: "Web", mark: "#" },
-  { name: "JavaScript", group: "Web", mark: "JS" },
-  { name: "Git", group: "Tools", mark: "Git" },
-  { name: "GitHub", group: "Tools", mark: "GH" },
+export const about = {
+  paragraphs: [
+    "I'm a second-year B.Tech student interested in software development and building practical solutions. My learning journey has introduced me to programming, object-oriented concepts, data structures and databases.",
+    "I'm currently strengthening my programming fundamentals while exploring backend development. My goal is to understand how software works behind the scenes and gradually build reliable, practical applications.",
+  ],
+};
+
+export const education = {
+  university: "Galgotias University",
+  degree: "Bachelor of Technology (B.Tech)",
+  specialization: "Computer Science",
+  duration: "2025–2029",
+  expectedGraduation: "2029",
+  status: "Second year, Semester 3",
+  location: "Greater Noida, Uttar Pradesh, India",
+};
+
+export type SkillCategoryId =
+  | "languages"
+  | "database"
+  | "tools"
+  | "core"
+  | "learning";
+
+export interface SkillGroup {
+  id: SkillCategoryId;
+  title: string;
+  items: string[];
+}
+
+export const skills: SkillGroup[] = [
+  {
+    id: "languages",
+    title: "Programming Languages",
+    items: ["C", "C++", "Java", "Python Fundamentals"],
+  },
+  {
+    id: "database",
+    title: "Database",
+    items: ["MySQL"],
+  },
+  {
+    id: "tools",
+    title: "Development Tools",
+    items: ["GitHub", "MySQL Workbench", "Antigravity"],
+  },
+  {
+    id: "core",
+    title: "Core Computer Science",
+    items: [
+      "Data Structures and Algorithms",
+      "Object-Oriented Programming",
+      "Database Management Systems",
+    ],
+  },
+  {
+    id: "learning",
+    title: "Currently Learning",
+    items: ["Java Fundamentals", "Backend Development Fundamentals"],
+  },
 ];
 
 export const projects = [
