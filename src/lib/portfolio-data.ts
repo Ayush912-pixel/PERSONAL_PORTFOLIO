@@ -7,23 +7,7 @@ export const profile = {
   email: "ayush17536@gmail.com",
   linkedin: "https://www.linkedin.com/in/ayush-agarwal17532",
   github: "https://github.com/Ayush912-pixel",
-  resume: "/resume.pdf",
-};
-
-export const resume = {
-  fileUrl: profile.resume,
-  downloadFilename: "Ayush_Agarwal_Resume.pdf",
-  description:
-    "Explore my education, technical skills, projects and continuous learning journey as I work towards becoming a software developer.",
-  preview: {
-    name: profile.name,
-    role: "B.Tech Computer Science Student | Aspiring Software Developer",
-    education: "Galgotias University",
-    degree: "Bachelor of Technology in Computer Science",
-    duration: "2025–2029",
-    location: "Greater Noida, Uttar Pradesh, India",
-    highlights: ["Education", "Technical Skills", "Academic Projects", "Certifications"],
-  },
+  resume: `${import.meta.env.BASE_URL}resume.pdf`,
 };
 
 export const about = {

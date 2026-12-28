@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
+    "generate:resume": "node scripts/generate-resume.mjs",
+    "prebuild": "node scripts/generate-resume.mjs",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",

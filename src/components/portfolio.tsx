@@ -27,13 +27,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { resumeData } from "@/data/resume-data";
 import {
   about,
   certificates,
   education,
   profile,
   projects,
-  resume,
   skills,
   type ProjectStatus,
   type ProjectVisualId,
@@ -211,36 +211,7 @@ function Header() {
   );
 }
 
-function useResumeAvailability(url: string): boolean {
-  const [available, setAvailable] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function checkResume() {
-      try {
-        const response = await fetch(url, {
-          method: "HEAD",
-          signal: controller.signal,
-        });
-        const contentType = (response.headers.get("content-type") ?? "").toLowerCase();
-        // Verify the server returned a real PDF rather than an HTML fallback page.
-        if (response.ok && contentType.includes("application/pdf")) {
-          setAvailable(true);
-        }
-      } catch {
-        // Leave disabled when the file is missing or the request is aborted.
-      }
-    }
-
-    void checkResume();
-    return () => controller.abort();
-  }, [url]);
-
-  return available;
-}
-
-function Hero({ isResumeAvailable }: { isResumeAvailable: boolean }) {
+function Hero() {
   return (
     <section
       id="home"
@@ -268,26 +239,16 @@ function Hero({ isResumeAvailable }: { isResumeAvailable: boolean }) {
                 <ArrowRight aria-hidden="true" />
               </a>
             </Button>
-            {isResumeAvailable ? (
-              <Button asChild variant="outline" size="lg" className="bg-white hover:bg-accent">
-                <a href={resume.fileUrl} download={resume.downloadFilename}>
-                  <Download aria-hidden="true" />
-                  Download Resume
-                </a>
-              </Button>
-            ) : (
-              <Button
-                variant="outline"
-                size="lg"
-                disabled
-                title="Resume PDF coming soon"
-                aria-label="Download Resume (PDF coming soon)"
-                className="bg-white"
+            <Button asChild variant="outline" size="lg" className="bg-white hover:bg-accent">
+              <a
+                href={profile.resume}
+                download={resumeData.downloadFilename}
+                aria-label={`Download Resume as ${resumeData.downloadFilename}`}
               >
                 <Download aria-hidden="true" />
                 Download Resume
-              </Button>
-            )}
+              </a>
+            </Button>
             <Button asChild variant="ghost" size="lg">
               <a href="#contact">
                 <Mail aria-hidden="true" />
@@ -741,9 +702,7 @@ function Certificates() {
   );
 }
 
-function Resume({ isResumeAvailable }: { isResumeAvailable: boolean }) {
-  const { preview } = resume;
-
+function Resume() {
   return (
     <section id="resume" className="border-b border-border bg-hero py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -751,67 +710,37 @@ function Resume({ isResumeAvailable }: { isResumeAvailable: boolean }) {
           <div className="max-w-xl">
             <SectionHeading kicker="Resume" title="My Resume" />
             <p className="-mt-4 text-base leading-7 text-muted-foreground sm:text-[1.0625rem]">
-              {resume.description}
+              {resumeData.sectionDescription}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {isResumeAvailable ? (
-                <>
-                  <Button asChild size="lg" className="min-w-[172px]">
-                    <a
-                      href={resume.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="View Resume PDF (opens in a new tab)"
-                    >
-                      <FileText aria-hidden="true" />
-                      View Resume
-                    </a>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="min-w-[188px] bg-white hover:bg-accent"
-                  >
-                    <a
-                      href={resume.fileUrl}
-                      download={resume.downloadFilename}
-                      aria-label={`Download Resume as ${resume.downloadFilename}`}
-                    >
-                      <Download aria-hidden="true" />
-                      Download Resume
-                    </a>
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button
-                    size="lg"
-                    disabled
-                    aria-label="View Resume (PDF coming soon)"
-                    className="min-w-[172px]"
-                  >
-                    <FileText aria-hidden="true" />
-                    View Resume
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    disabled
-                    aria-label="Download Resume (PDF coming soon)"
-                    className="min-w-[188px] bg-white"
-                  >
-                    <Download aria-hidden="true" />
-                    Download Resume
-                  </Button>
-                </>
-              )}
+              <Button asChild size="lg" className="min-w-[172px]">
+                <a
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Resume PDF (opens in a new tab)"
+                >
+                  <FileText aria-hidden="true" />
+                  View Resume
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="min-w-[188px] bg-white hover:bg-accent"
+              >
+                <a
+                  href={profile.resume}
+                  download={resumeData.downloadFilename}
+                  aria-label={`Download Resume as ${resumeData.downloadFilename}`}
+                >
+                  <Download aria-hidden="true" />
+                  Download Resume
+                </a>
+              </Button>
             </div>
-
-            {!isResumeAvailable && (
-              <p className="mt-4 text-sm text-muted-foreground">Resume PDF coming soon.</p>
-            )}
           </div>
 
           <article
@@ -827,28 +756,36 @@ function Resume({ isResumeAvailable }: { isResumeAvailable: boolean }) {
               </span>
               <div className="min-w-0">
                 <h3 className="font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
-                  {preview.name}
+                  {resumeData.fullName}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-primary">{preview.role}</p>
+                <p className="mt-1 text-sm font-medium text-primary">{resumeData.title}</p>
               </div>
             </div>
 
             <dl className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
               <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <dt className="text-muted-foreground">Education</dt>
-                <dd className="font-medium text-foreground sm:text-right">{preview.education}</dd>
+                <dd className="font-medium text-foreground sm:text-right">
+                  {resumeData.education.university}
+                </dd>
               </div>
               <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <dt className="text-muted-foreground">Degree</dt>
-                <dd className="font-medium text-foreground sm:text-right">{preview.degree}</dd>
+                <dd className="font-medium text-foreground sm:text-right">
+                  {resumeData.education.degree}
+                </dd>
               </div>
               <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <dt className="text-muted-foreground">Duration</dt>
-                <dd className="font-medium text-foreground sm:text-right">{preview.duration}</dd>
+                <dd className="font-medium text-foreground sm:text-right">
+                  {resumeData.education.duration}
+                </dd>
               </div>
               <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <dt className="text-muted-foreground">Location</dt>
-                <dd className="font-medium text-foreground sm:text-right">{preview.location}</dd>
+                <dd className="font-medium text-foreground sm:text-right">
+                  {resumeData.location}
+                </dd>
               </div>
             </dl>
 
@@ -857,7 +794,7 @@ function Resume({ isResumeAvailable }: { isResumeAvailable: boolean }) {
                 Highlights
               </p>
               <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {preview.highlights.map((item) => (
+                {resumeData.previewHighlights.map((item) => (
                   <li
                     key={item}
                     className="flex items-center gap-2.5 rounded-lg border border-border bg-stage px-3.5 py-2.5 text-sm font-medium text-foreground"
@@ -910,8 +847,6 @@ function Contact() {
 
 
 export function Portfolio() {
-  const isResumeAvailable = useResumeAvailability(resume.fileUrl);
-
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       <a
@@ -921,7 +856,7 @@ export function Portfolio() {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content"><Hero isResumeAvailable={isResumeAvailable} /><About /><Skills /><Projects /><Certificates /><Resume isResumeAvailable={isResumeAvailable} /><Contact /></main>
+      <main id="main-content"><Hero /><About /><Skills /><Projects /><Certificates /><Resume /><Contact /></main>
       <footer className="border-t border-border py-8"><div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"><span>© 2026 {profile.name}. Built for what’s next.</span><a href="#home" className="flex items-center gap-2 transition-colors hover:text-foreground">BACK TO TOP <ArrowUpRight className="size-3" /></a></div></footer>
     </div>
   );
