@@ -7,7 +7,23 @@ export const profile = {
   email: "ayush17536@gmail.com",
   linkedin: "https://www.linkedin.com/in/ayush-agarwal17532",
   github: "https://github.com/Ayush912-pixel",
-  resume: "/resume-placeholder.pdf",
+  resume: "/resume.pdf",
+};
+
+export const resume = {
+  fileUrl: profile.resume,
+  downloadFilename: "Ayush_Agarwal_Resume.pdf",
+  description:
+    "Explore my education, technical skills, projects and continuous learning journey as I work towards becoming a software developer.",
+  preview: {
+    name: profile.name,
+    role: "B.Tech Computer Science Student | Aspiring Software Developer",
+    education: "Galgotias University",
+    degree: "Bachelor of Technology in Computer Science",
+    duration: "2025–2029",
+    location: "Greater Noida, Uttar Pradesh, India",
+    highlights: ["Education", "Technical Skills", "Academic Projects", "Certifications"],
+  },
 };
 
 export const about = {
@@ -72,33 +88,48 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-export const projects = [
+export type ProjectStatus = "Completed" | "In Progress" | "Planned";
+export type ProjectVisualId = "stocks" | "portfolio" | "tasks";
+
+export interface Project {
+  title: string;
+  status: ProjectStatus;
+  description: string;
+  technologies: string[];
+  github?: string;
+  demo?: string;
+  deploymentNote?: string;
+  visual: ProjectVisualId;
+}
+
+export const projects: Project[] = [
   {
-    number: "01",
-    title: "Student Task Tracker",
-    description: "A simple workspace concept for organizing assignments, priorities, and deadlines.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/your-username",
-    demo: "#contact",
-    visual: "terminal",
+    title: "Online Stock Market Platform",
+    status: "Completed",
+    description:
+      "A college web development project focused on simulating stock market operations using Java-based web technologies.",
+    technologies: ["Java", "Servlets", "JSP", "JDBC", "Apache Tomcat"],
+    github: "https://github.com/Ayush912-pixel/online-stock-market-platform",
+    deploymentNote: "Not publicly deployed",
+    visual: "stocks",
   },
   {
-    number: "02",
-    title: "Campus Library System",
-    description: "A beginner database project concept for managing books, members, and issue records.",
-    technologies: ["Java", "MySQL"],
-    github: "https://github.com/your-username",
-    demo: null,
-    visual: "database",
-  },
-  {
-    number: "03",
     title: "Personal Portfolio",
-    description: "A responsive portfolio concept for presenting skills, learning, and future projects.",
+    status: "In Progress",
+    description:
+      "A responsive personal portfolio website showcasing my education, technical skills, projects and software development learning journey.",
+    technologies: ["TypeScript", "Lovable", "Antigravity"],
+    github: "https://github.com/Ayush912-pixel/PERSONAL_PORTFOLIO",
+    visual: "portfolio",
+  },
+  {
+    title: "Student Task Tracker",
+    status: "Planned",
+    description:
+      "A planned beginner-friendly project for organizing student assignments, priorities and deadlines.",
     technologies: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/your-username",
-    demo: "#home",
-    visual: "code",
+    deploymentNote: "Coming soon",
+    visual: "tasks",
   },
 ];
 
@@ -106,8 +137,10 @@ export interface Certificate {
   title: string;
   organization: string;
   date: string;
+  /** Local file path inside /public/certificates/ (e.g. "/certificates/c-programming.pdf") or external URL. */
   url?: string;
   credentialId?: string;
+  /** Official verification URL. Leave omitted/empty to hide the "Verify Credential" link. */
   credentialUrl?: string;
 }
 

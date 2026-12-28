@@ -7,18 +7,20 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
-  Braces,
   Code2,
   Database,
   Download,
+  FileText,
   Github,
   GraduationCap,
   Layers,
   Linkedin,
+  ListChecks,
   Mail,
   Menu,
+  Monitor,
   Send,
-  Terminal,
+  TrendingUp,
   Wrench,
   X,
 } from "lucide-react";
@@ -31,7 +33,10 @@ import {
   education,
   profile,
   projects,
+  resume,
   skills,
+  type ProjectStatus,
+  type ProjectVisualId,
   type SkillCategoryId,
 } from "@/lib/portfolio-data";
 
@@ -206,7 +211,36 @@ function Header() {
   );
 }
 
-function Hero() {
+function useResumeAvailability(url: string): boolean {
+  const [available, setAvailable] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function checkResume() {
+      try {
+        const response = await fetch(url, {
+          method: "HEAD",
+          signal: controller.signal,
+        });
+        const contentType = (response.headers.get("content-type") ?? "").toLowerCase();
+        // Verify the server returned a real PDF rather than an HTML fallback page.
+        if (response.ok && contentType.includes("application/pdf")) {
+          setAvailable(true);
+        }
+      } catch {
+        // Leave disabled when the file is missing or the request is aborted.
+      }
+    }
+
+    void checkResume();
+    return () => controller.abort();
+  }, [url]);
+
+  return available;
+}
+
+function Hero({ isResumeAvailable }: { isResumeAvailable: boolean }) {
   return (
     <section
       id="home"
@@ -234,12 +268,26 @@ function Hero() {
                 <ArrowRight aria-hidden="true" />
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg" className="bg-white hover:bg-accent">
-              <a href={profile.resume} download>
+            {isResumeAvailable ? (
+              <Button asChild variant="outline" size="lg" className="bg-white hover:bg-accent">
+                <a href={resume.fileUrl} download={resume.downloadFilename}>
+                  <Download aria-hidden="true" />
+                  Download Resume
+                </a>
+              </Button>
+            ) : (
+              <Button
+                variant="outline"
+                size="lg"
+                disabled
+                title="Resume PDF coming soon"
+                aria-label="Download Resume (PDF coming soon)"
+                className="bg-white"
+              >
                 <Download aria-hidden="true" />
                 Download Resume
-              </a>
-            </Button>
+              </Button>
+            )}
             <Button asChild variant="ghost" size="lg">
               <a href="#contact">
                 <Mail aria-hidden="true" />
@@ -428,42 +476,108 @@ function Skills() {
   );
 }
 
-function ProjectVisual({ type, number }: { type: string; number: string }) {
-  const Icon = type === "database" ? Database : type === "terminal" ? Terminal : Braces;
+const projectIcons: Record<ProjectVisualId, typeof TrendingUp> = {
+  stocks: TrendingUp,
+  portfolio: Monitor,
+  tasks: ListChecks,
+};
+
+const projectStatusStyles: Record<ProjectStatus, string> = {
+  Completed: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  "In Progress": "border-primary/20 bg-accent text-accent-foreground",
+  Planned: "border-slate-200 bg-slate-100 text-slate-700",
+};
+
+function ProjectVisual({ type }: { type: ProjectVisualId }) {
+  const Icon = projectIcons[type];
   return (
-    <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-secondary">
-      <div className="absolute inset-0 cinematic-grid opacity-50" />
-      <div className="absolute left-5 top-5 text-xs font-bold text-muted-foreground">CONCEPT / {number}</div>
-      <Icon className="relative size-16 text-primary transition-transform duration-500 group-hover:scale-110" strokeWidth={1.4} />
-      <div className="absolute bottom-0 left-0 h-1 w-0 bg-primary transition-all duration-500 group-hover:w-full" />
+    <div
+      className="flex aspect-[16/9] items-center justify-center border-b border-border bg-accent/60"
+      aria-hidden="true"
+    >
+      <div className="flex size-16 items-center justify-center rounded-2xl border border-border bg-white text-primary">
+        <Icon className="size-8" strokeWidth={1.6} />
+      </div>
     </div>
   );
 }
 
 function Projects() {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const scroll = (direction: number) => rowRef.current?.scrollBy({ left: direction * 380, behavior: "smooth" });
   return (
-    <section id="projects" className="border-b border-border bg-stage py-20 sm:py-28">
-      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading kicker="Selected work" title="Projects in progress" action={<div className="hidden gap-2 sm:flex"><Button variant="outline" size="icon" onClick={() => scroll(-1)} aria-label="Previous projects"><ArrowLeft /></Button><Button variant="outline" size="icon" onClick={() => scroll(1)} aria-label="Next projects"><ArrowRight /></Button></div>} />
-        <div ref={rowRef} className="no-scrollbar edge-fade flex snap-x gap-4 overflow-x-auto px-[2px] py-2">
-          {projects.map((project) => (
-            <article key={project.title} className="group w-[84vw] max-w-[390px] shrink-0 snap-start overflow-hidden border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/60">
-              <ProjectVisual type={project.visual} number={project.number} />
-              <div className="p-5">
-                <h3 className="font-display text-xl font-bold text-foreground">{project.title}</h3>
-                <p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">{project.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="border border-border bg-secondary px-2 py-1 text-[11px] font-semibold text-secondary-foreground">{tech}</span>)}</div>
-                <div className="mt-6 flex gap-3">
-                  <Button asChild variant="secondary" size="sm"><a href={project.github} target="_blank" rel="noreferrer"><Github /> GitHub</a></Button>
-                  {project.demo && <Button asChild variant="outline" size="sm"><a href={project.demo}><ArrowUpRight /> Live demo</a></Button>}
-                </div>
-              </div>
-            </article>
-          ))}
+    <section id="projects" className="border-b border-border bg-background py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <SectionHeading kicker="Selected Work" title="My Projects" />
+          <p className="-mt-4 text-base leading-7 text-muted-foreground sm:text-[1.0625rem]">
+            A collection of projects I have built and ideas I plan to develop as I strengthen my
+            software development skills.
+          </p>
         </div>
-        <p className="mt-5 text-xs text-muted-foreground">Placeholder concepts — replace these with your own work when ready.</p>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => {
+            const isPlanned = project.status === "Planned";
+            return (
+              <article
+                key={project.title}
+                className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white transition-colors hover:border-primary/40"
+              >
+                <ProjectVisual type={project.visual} />
+                <div className="flex flex-1 flex-col p-6">
+                  <div>
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${projectStatusStyles[project.status]}`}
+                    >
+                      {project.status}
+                    </span>
+                  </div>
+                  <h3 className="mt-3.5 font-display text-xl font-bold leading-snug text-foreground">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
+                    {project.description}
+                  </p>
+                  <ul
+                    className="mb-6 mt-5 flex flex-wrap gap-2"
+                    aria-label={isPlanned ? "Proposed technologies" : "Technologies used"}
+                  >
+                    {project.technologies.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md border border-border bg-stage px-2.5 py-1 text-xs font-medium text-foreground"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex min-h-8 flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5">
+                    {project.github ? (
+                      <Button asChild variant="outline" size="sm" className="bg-white hover:bg-accent">
+                        <a href={project.github} target="_blank" rel="noopener noreferrer">
+                          <Github aria-hidden="true" />
+                          View on GitHub
+                        </a>
+                      </Button>
+                    ) : null}
+                    {project.demo ? (
+                      <Button asChild variant="ghost" size="sm">
+                        <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                          Live Demo
+                          <ArrowUpRight aria-hidden="true" />
+                        </a>
+                      </Button>
+                    ) : null}
+                    {project.deploymentNote ? (
+                      <span className="text-xs font-medium text-muted-foreground">
+                        {project.deploymentNote}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -472,14 +586,14 @@ function Projects() {
 function Certificates() {
   const rowRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   const checkScroll = useCallback(() => {
     const el = rowRef.current;
     if (!el) return;
     const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanScrollLeft(scrollLeft > 2);
-    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 2);
+    setCanScrollLeft(scrollLeft > 4);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 4);
   }, []);
 
   useEffect(() => {
@@ -488,25 +602,31 @@ function Certificates() {
     checkScroll();
     el.addEventListener("scroll", checkScroll, { passive: true });
     window.addEventListener("resize", checkScroll);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(checkScroll) : null;
+    resizeObserver?.observe(el);
     return () => {
       el.removeEventListener("scroll", checkScroll);
       window.removeEventListener("resize", checkScroll);
+      resizeObserver?.disconnect();
     };
   }, [checkScroll]);
 
-  const scroll = (direction: number) => {
+  const scroll = (direction: -1 | 1) => {
     const el = rowRef.current;
     if (!el) return;
     const card = el.querySelector("article");
-    const amount = card ? card.clientWidth + 16 : 380;
+    const styles = window.getComputedStyle(el);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || "24") || 24;
+    const amount = card ? card.getBoundingClientRect().width + gap : el.clientWidth;
     el.scrollBy({ left: direction * amount, behavior: "smooth" });
   };
 
   return (
-    <section id="certificates" className="border-b border-border py-20 sm:py-28">
-      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
+    <section id="certificates" className="border-b border-border bg-background py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          kicker="Continuous learning"
+          kicker="Continuous Learning"
           title="Certificates"
           action={
             <div className="flex shrink-0 items-center gap-2">
@@ -516,9 +636,9 @@ function Certificates() {
                 onClick={() => scroll(-1)}
                 disabled={!canScrollLeft}
                 aria-label="Previous certificates"
-                className="h-9 w-9 rounded-md border border-border bg-background/80 text-foreground transition-all hover:bg-accent disabled:pointer-events-none disabled:opacity-30"
+                className="h-9 w-9 rounded-md border border-border bg-white text-foreground transition-colors hover:bg-accent hover:text-primary focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
               >
-                <ArrowLeft className="size-4" />
+                <ArrowLeft className="size-4" aria-hidden="true" />
               </Button>
               <Button
                 variant="outline"
@@ -526,73 +646,229 @@ function Certificates() {
                 onClick={() => scroll(1)}
                 disabled={!canScrollRight}
                 aria-label="Next certificates"
-                className="h-9 w-9 rounded-md border border-border bg-background/80 text-foreground transition-all hover:bg-accent disabled:pointer-events-none disabled:opacity-30"
+                className="h-9 w-9 rounded-md border border-border bg-white text-foreground transition-colors hover:bg-accent hover:text-primary focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
               >
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Button>
             </div>
           }
         />
-        <div ref={rowRef} className="no-scrollbar flex snap-x scroll-smooth gap-4 overflow-x-auto pb-3">
-          {certificates.map((certificate, index) => (
-            <article key={index} className="w-[78vw] max-w-sm shrink-0 snap-start border border-border bg-card p-6 transition-colors hover:border-primary/60">
-              <div className="mb-10 flex items-center justify-between"><Award className="size-8 text-primary" /><span className="text-5xl font-extrabold text-muted/50">0{index + 1}</span></div>
-              <h3 className="font-display text-lg font-bold text-foreground">{certificate.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{certificate.organization} · {certificate.date}</p>
-              <div className="mt-5 flex items-center justify-between gap-3">
-                {certificate.url ? (
-                  <Button asChild variant="ghost" size="sm" className="px-0">
-                    <a href={certificate.url} target="_blank" rel="noreferrer">
-                      View certificate <ArrowUpRight />
-                    </a>
-                  </Button>
-                ) : (
-                  <Button variant="ghost" size="sm" className="px-0" disabled>
-                    View certificate <ArrowUpRight />
-                  </Button>
-                )}
-                {certificate.credentialUrl && (
-                  <a
-                    href={certificate.credentialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
+
+        <div
+          ref={rowRef}
+          className="no-scrollbar flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto scroll-smooth py-1"
+          role="region"
+          aria-label="Certificates carousel"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              scroll(-1);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              scroll(1);
+            }
+          }}
+        >
+          {certificates.map((certificate, index) => {
+            const viewUrl = certificate.url?.trim();
+            const verifyUrl = certificate.credentialUrl?.trim();
+            const hasActions = Boolean(viewUrl || verifyUrl);
+            const displayIndex = String(index + 1).padStart(2, "0");
+
+            return (
+              <article
+                key={certificate.credentialId ?? `${certificate.organization}-${certificate.title}`}
+                className="flex w-full shrink-0 snap-start flex-col rounded-xl border border-border bg-white p-6 transition-colors hover:border-primary/40 md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span
+                    className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary"
+                    aria-hidden="true"
                   >
-                    Verify Credential <ArrowUpRight className="size-3.5" />
-                  </a>
+                    <Award className="size-5" />
+                  </span>
+                  <span
+                    className="font-display text-2xl font-bold leading-none text-muted-foreground/30"
+                    aria-hidden="true"
+                  >
+                    {displayIndex}
+                  </span>
+                </div>
+
+                <h3 className="mt-6 font-display text-lg font-bold leading-snug text-foreground">
+                  {certificate.title}
+                </h3>
+                <p className="mb-6 mt-2 text-sm text-muted-foreground">
+                  {certificate.organization} · {certificate.date}
+                </p>
+
+                {hasActions && (
+                  <div className="mt-auto flex min-h-8 flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+                    {viewUrl ? (
+                      <Button asChild variant="outline" size="sm" className="bg-white hover:bg-accent">
+                        <a
+                          href={viewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${certificate.title} certificate (opens in a new tab)`}
+                        >
+                          View Certificate
+                          <ArrowUpRight aria-hidden="true" />
+                        </a>
+                      </Button>
+                    ) : null}
+                    {verifyUrl ? (
+                      <a
+                        href={verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Verify ${certificate.title} credential (opens in a new tab)`}
+                        className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        Verify Credential
+                        <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
                 )}
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">Certificate details and links are intentionally left as placeholders.</p>
       </div>
     </section>
   );
 }
 
-function Resume() {
+function Resume({ isResumeAvailable }: { isResumeAvailable: boolean }) {
+  const { preview } = resume;
+
   return (
-    <section id="resume" className="border-b border-border bg-stage py-20 sm:py-28">
-      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading kicker="At a glance" title="Resume" />
-        <div className="grid gap-px overflow-hidden border border-border bg-border lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="bg-primary p-7 sm:p-10">
-            <BookOpen className="size-9 text-primary-foreground" />
-            <h3 className="mt-10 font-display text-3xl font-extrabold text-primary-foreground">Ready to learn.<br />Ready to build.</h3>
-            <p className="mt-5 text-sm leading-6 text-primary-foreground/80">Second-year Computer Science student seeking opportunities to learn from real teams and contribute to practical projects.</p>
-            <Button asChild variant="secondary" size="lg" className="mt-8"><a href={profile.resume} download><Download /> Download resume</a></Button>
+    <section id="resume" className="border-b border-border bg-hero py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="max-w-xl">
+            <SectionHeading kicker="Resume" title="My Resume" />
+            <p className="-mt-4 text-base leading-7 text-muted-foreground sm:text-[1.0625rem]">
+              {resume.description}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {isResumeAvailable ? (
+                <>
+                  <Button asChild size="lg" className="min-w-[172px]">
+                    <a
+                      href={resume.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View Resume PDF (opens in a new tab)"
+                    >
+                      <FileText aria-hidden="true" />
+                      View Resume
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="min-w-[188px] bg-white hover:bg-accent"
+                  >
+                    <a
+                      href={resume.fileUrl}
+                      download={resume.downloadFilename}
+                      aria-label={`Download Resume as ${resume.downloadFilename}`}
+                    >
+                      <Download aria-hidden="true" />
+                      Download Resume
+                    </a>
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button
+                    size="lg"
+                    disabled
+                    aria-label="View Resume (PDF coming soon)"
+                    className="min-w-[172px]"
+                  >
+                    <FileText aria-hidden="true" />
+                    View Resume
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    disabled
+                    aria-label="Download Resume (PDF coming soon)"
+                    className="min-w-[188px] bg-white"
+                  >
+                    <Download aria-hidden="true" />
+                    Download Resume
+                  </Button>
+                </>
+              )}
+            </div>
+
+            {!isResumeAvailable && (
+              <p className="mt-4 text-sm text-muted-foreground">Resume PDF coming soon.</p>
+            )}
           </div>
-          <div className="grid gap-px bg-border sm:grid-cols-2">
-            {[
-              ["Education", "BTech in Computer Science, currently in second year."],
-              ["Technical skills", "C, C++, Java, Python, MySQL, HTML, CSS, JavaScript, Git and GitHub."],
-              ["Projects", "Beginner-friendly practical project placeholders, ready for your real work."],
-              ["Certifications", "A dedicated area ready for your verified course certificates."],
-            ].map(([title, text], index) => (
-              <div key={title} className="bg-card p-7 sm:p-8"><span className="text-xs font-bold text-primary">0{index + 1}</span><h3 className="mt-5 font-display text-lg font-bold text-foreground">{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{text}</p></div>
-            ))}
-          </div>
+
+          <article
+            aria-label="Resume preview"
+            className="rounded-xl border border-border bg-white p-6 sm:p-8"
+          >
+            <div className="flex items-start gap-4">
+              <span
+                className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-primary"
+                aria-hidden="true"
+              >
+                <FileText className="size-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
+                  {preview.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-primary">{preview.role}</p>
+              </div>
+            </div>
+
+            <dl className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <dt className="text-muted-foreground">Education</dt>
+                <dd className="font-medium text-foreground sm:text-right">{preview.education}</dd>
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <dt className="text-muted-foreground">Degree</dt>
+                <dd className="font-medium text-foreground sm:text-right">{preview.degree}</dd>
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <dt className="text-muted-foreground">Duration</dt>
+                <dd className="font-medium text-foreground sm:text-right">{preview.duration}</dd>
+              </div>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
+                <dt className="text-muted-foreground">Location</dt>
+                <dd className="font-medium text-foreground sm:text-right">{preview.location}</dd>
+              </div>
+            </dl>
+
+            <div className="mt-6 border-t border-border pt-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Highlights
+              </p>
+              <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {preview.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 rounded-lg border border-border bg-stage px-3.5 py-2.5 text-sm font-medium text-foreground"
+                  >
+                    <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -634,6 +910,8 @@ function Contact() {
 
 
 export function Portfolio() {
+  const isResumeAvailable = useResumeAvailability(resume.fileUrl);
+
   return (
     <div className="relative min-h-screen bg-background text-foreground">
       <a
@@ -643,7 +921,7 @@ export function Portfolio() {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content"><Hero /><About /><Skills /><Projects /><Certificates /><Resume /><Contact /></main>
+      <main id="main-content"><Hero isResumeAvailable={isResumeAvailable} /><About /><Skills /><Projects /><Certificates /><Resume isResumeAvailable={isResumeAvailable} /><Contact /></main>
       <footer className="border-t border-border py-8"><div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"><span>© 2026 {profile.name}. Built for what’s next.</span><a href="#home" className="flex items-center gap-2 transition-colors hover:text-foreground">BACK TO TOP <ArrowUpRight className="size-3" /></a></div></footer>
     </div>
   );
