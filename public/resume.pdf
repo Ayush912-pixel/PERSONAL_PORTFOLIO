@@ -4,7 +4,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [10 0 R] /Count 1 >>
+<< /Type /Pages /Kids [11 0 R] /Count 1 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -16,7 +16,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 6068 >>
+<< /Length 6228 >>
 stream
 0.090 0.125 0.200 rg
 BT /F2 24.00 Tf 1 0 0 1 48.00 775.89 Tm (AYUSH AGARWAL) Tj ET
@@ -25,15 +25,19 @@ BT /F2 11.00 Tf 1 0 0 1 48.00 755.89 Tm (B.Tech Computer Science Student | Aspir
 0.278 0.333 0.412 rg
 BT /F1 9.80 Tf 1 0 0 1 48.00 739.89 Tm (Greater Noida, Uttar Pradesh, India) Tj ET
 0.278 0.333 0.412 rg
-BT /F1 9.50 Tf 1 0 0 1 48.00 724.89 Tm (ayush17536@gmail.com) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 48.00 724.89 Tm (+91 91292 79547) Tj ET
 0.392 0.455 0.545 rg
-BT /F1 9.50 Tf 1 0 0 1 152.68 724.89 Tm (  |  ) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 118.31 724.89 Tm (  |  ) Tj ET
 0.278 0.333 0.412 rg
-BT /F1 9.50 Tf 1 0 0 1 165.71 724.89 Tm (linkedin.com/in/ayush-agarwal17532) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 130.66 724.89 Tm (ayush17536@gmail.com) Tj ET
 0.392 0.455 0.545 rg
-BT /F1 9.50 Tf 1 0 0 1 319.36 724.89 Tm (  |  ) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 229.83 724.89 Tm (  |  ) Tj ET
 0.278 0.333 0.412 rg
-BT /F1 9.50 Tf 1 0 0 1 332.39 724.89 Tm (github.com/Ayush912-pixel) Tj ET
+BT /F1 9.00 Tf 1 0 0 1 242.18 724.89 Tm (linkedin.com/in/ayush-agarwal17532) Tj ET
+0.392 0.455 0.545 rg
+BT /F1 9.00 Tf 1 0 0 1 387.73 724.89 Tm (  |  ) Tj ET
+0.278 0.333 0.412 rg
+BT /F1 9.00 Tf 1 0 0 1 400.08 724.89 Tm (github.com/Ayush912-pixel) Tj ET
 0.090 0.125 0.200 RG
 1.25 w 48.00 709.89 m 547.28 709.89 l S
 0.090 0.125 0.200 rg
@@ -151,22 +155,25 @@ BT /F1 9.60 Tf 1 0 0 1 476.31 140.89 Tm (September 2026) Tj ET
 endstream
 endobj
 7 0 obj
-<< /Type /Annot /Subtype /Link /Rect [48.00 722.89 152.68 734.39] /Border [0 0 0] /A << /Type /Action /S /URI /URI (mailto:ayush17536@gmail.com) >> >>
+<< /Type /Annot /Subtype /Link /Rect [48.00 722.89 118.31 733.89] /Border [0 0 0] /A << /Type /Action /S /URI /URI (tel:+919129279547) >> >>
 endobj
 8 0 obj
-<< /Type /Annot /Subtype /Link /Rect [165.71 722.89 319.36 734.39] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/ayush-agarwal17532) >> >>
+<< /Type /Annot /Subtype /Link /Rect [130.66 722.89 229.83 733.89] /Border [0 0 0] /A << /Type /Action /S /URI /URI (mailto:ayush17536@gmail.com) >> >>
 endobj
 9 0 obj
-<< /Type /Annot /Subtype /Link /Rect [332.39 722.89 446.44 734.39] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Ayush912-pixel) >> >>
+<< /Type /Annot /Subtype /Link /Rect [242.18 722.89 387.73 733.89] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/ayush-agarwal17532) >> >>
 endobj
 10 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R] >>
+<< /Type /Annot /Subtype /Link /Rect [400.08 722.89 508.13 733.89] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/Ayush912-pixel) >> >>
 endobj
 11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R] >>
+endobj
+12 0 obj
 << /Title (Ayush Agarwal - Resume) /Author (Ayush Agarwal) /Subject (B.Tech Computer Science Student | Aspiring Software Developer) >>
 endobj
 xref
-0 12
+0 13
 0000000000 65535 f 
 0000000015 00000 n 
 0000000064 00000 n 
@@ -174,13 +181,14 @@ xref
 0000000219 00000 n 
 0000000321 00000 n 
 0000000426 00000 n 
-0000006545 00000 n 
-0000006711 00000 n 
-0000006897 00000 n 
-0000007070 00000 n 
-0000007251 00000 n 
+0000006705 00000 n 
+0000006861 00000 n 
+0000007028 00000 n 
+0000007214 00000 n 
+0000007388 00000 n 
+0000007576 00000 n 
 trailer
-<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+<< /Size 13 /Root 1 0 R /Info 12 0 R >>
 startxref
-7402
+7727
 %%EOF

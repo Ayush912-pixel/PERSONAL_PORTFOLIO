@@ -32,6 +32,7 @@ export interface ResumeData {
   title: string;
   location: string;
   contact: {
+    phone?: string;
     email: string;
     linkedinUrl: string;
     linkedinDisplay: string;
@@ -61,6 +62,7 @@ export const resumeData: ResumeData = {
   title: "B.Tech Computer Science Student | Aspiring Software Developer",
   location: "Greater Noida, Uttar Pradesh, India",
   contact: {
+    phone: "+91 91292 79547",
     email: "ayush17536@gmail.com",
     linkedinUrl: "https://www.linkedin.com/in/ayush-agarwal17532",
     linkedinDisplay: "linkedin.com/in/ayush-agarwal17532",

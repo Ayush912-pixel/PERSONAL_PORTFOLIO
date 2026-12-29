@@ -1,13 +1,16 @@
 import profilePhoto from "@/assets/profile-photo.jpg.asset.json";
-import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Award,
   BookOpen,
+  Check,
   Code2,
+  Copy,
   Database,
   Download,
   FileText,
@@ -19,14 +22,11 @@ import {
   Mail,
   Menu,
   Monitor,
-  Send,
   TrendingUp,
   Wrench,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { resumeData } from "@/data/resume-data";
 import {
   about,
@@ -813,38 +813,217 @@ function Resume() {
 }
 
 function Contact() {
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`Portfolio message from ${String(form.get("name") || "a visitor")}`);
-    const body = encodeURIComponent(`${String(form.get("message") || "")}\n\nFrom: ${String(form.get("email") || "")}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts; mailto link remains active.
+    }
   };
+
+  const linkedinHandle = profile.linkedin.replace(/^https?:\/\/(www\.)?/, "");
+  const githubHandle = profile.github.replace(/^https?:\/\/(www\.)?/, "");
+
   return (
-    <section id="contact" className="py-20 sm:py-28">
-      <div className="relative z-[2] mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading kicker="Let’s connect" title="Start a conversation" />
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <p className="max-w-md text-base leading-7 text-muted-foreground">Have an internship opportunity, a project idea, or useful feedback? I’d be glad to hear from you.</p>
-            <div className="mt-8 space-y-3">
-              <a href={`mailto:${profile.email}`} className="flex items-center gap-4 border-b border-border py-4 text-sm text-foreground transition-colors hover:text-primary"><Mail className="size-5" /> {profile.email}</a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-4 border-b border-border py-4 text-sm text-foreground transition-colors hover:text-primary"><Linkedin className="size-5" /> LinkedIn profile <ArrowUpRight className="ml-auto size-4" /></a>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-4 border-b border-border py-4 text-sm text-foreground transition-colors hover:text-primary"><Github className="size-5" /> GitHub profile <ArrowUpRight className="ml-auto size-4" /></a>
+    <section id="contact" className="bg-background py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <SectionHeading kicker="Contact" title="Get in Touch" />
+          <p className="-mt-4 text-base leading-7 text-muted-foreground sm:text-[1.0625rem]">
+            I’m open to software development internship opportunities, project discussions, and
+            connecting with fellow developers. Feel free to reach out by email or connect on
+            LinkedIn and GitHub.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <article className="flex h-full flex-col rounded-xl border border-border bg-white p-6 transition-colors hover:border-primary/40">
+            <div className="flex items-start justify-between gap-3">
+              <span
+                className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary"
+                aria-hidden="true"
+              >
+                <Mail className="size-5" />
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label={copied ? "Email copied to clipboard" : "Copy email address"}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-stage px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {copied ? (
+                  <>
+                    <Check className="size-3.5 text-primary" aria-hidden="true" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="size-3.5" aria-hidden="true" />
+                    Copy
+                  </>
+                )}
+              </button>
             </div>
-          </div>
-          <form onSubmit={submit} className="grid gap-4 bg-card p-6 sm:grid-cols-2 sm:p-8">
-            <label className="text-xs font-bold text-muted-foreground">YOUR NAME<Input name="name" required placeholder="Enter your name" className="mt-2 h-11 bg-background" /></label>
-            <label className="text-xs font-bold text-muted-foreground">YOUR EMAIL<Input name="email" type="email" required placeholder="you@example.com" className="mt-2 h-11 bg-background" /></label>
-            <label className="text-xs font-bold text-muted-foreground sm:col-span-2">MESSAGE<Textarea name="message" required placeholder="Write your message..." className="mt-2 min-h-32 bg-background" /></label>
-            <Button type="submit" size="lg" className="sm:col-span-2 sm:justify-self-start"><Send /> Send message</Button>
-          </form>
+            <h3 className="mt-5 font-display text-base font-bold text-foreground">Email</h3>
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-1.5 break-all text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {profile.email}
+            </a>
+            <div className="mt-auto pt-5">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Send an email
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open LinkedIn profile in a new tab"
+            className="group flex h-full flex-col rounded-xl border border-border bg-white p-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span
+                className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary"
+                aria-hidden="true"
+              >
+                <Linkedin className="size-5" />
+              </span>
+              <ArrowUpRight
+                className="size-4 text-muted-foreground transition-colors group-hover:text-primary"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 font-display text-base font-bold text-foreground">LinkedIn</h3>
+            <p className="mt-1.5 break-all text-sm font-medium text-muted-foreground">
+              {linkedinHandle}
+            </p>
+            <span className="mt-auto pt-5 text-xs font-semibold text-primary group-hover:underline">
+              Connect on LinkedIn
+            </span>
+          </a>
+
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open GitHub profile in a new tab"
+            className="group flex h-full flex-col rounded-xl border border-border bg-white p-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span
+                className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary"
+                aria-hidden="true"
+              >
+                <Github className="size-5" />
+              </span>
+              <ArrowUpRight
+                className="size-4 text-muted-foreground transition-colors group-hover:text-primary"
+                aria-hidden="true"
+              />
+            </div>
+            <h3 className="mt-5 font-display text-base font-bold text-foreground">GitHub</h3>
+            <p className="mt-1.5 break-all text-sm font-medium text-muted-foreground">
+              {githubHandle}
+            </p>
+            <span className="mt-auto pt-5 text-xs font-semibold text-primary group-hover:underline">
+              View repositories
+            </span>
+          </a>
         </div>
       </div>
     </section>
   );
 }
 
+function Footer() {
+  const currentYear = new Date().getFullYear();
+  const footerNavItems = navItems.filter((item) => item !== "Home");
+
+  return (
+    <footer className="border-t border-border bg-stage py-10">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <a
+              href="#home"
+              className="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-primary"
+              aria-label={`${profile.name} — back to top`}
+            >
+              <span
+                className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-white text-xs font-extrabold text-primary"
+                aria-hidden="true"
+              >
+                {profile.initials}
+              </span>
+              <span>
+                {profile.name}
+                <span className="text-primary">.</span>
+              </span>
+            </a>
+            <p className="mt-2.5 text-sm text-muted-foreground">{profile.role}</p>
+          </div>
+
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2">
+            {footerNavItems.map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {currentYear} {profile.name}. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Github className="size-3.5" aria-hidden="true" />
+              GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Linkedin className="size-3.5" aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a
+              href="#home"
+              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Back to top
+              <ArrowUp className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
 
 export function Portfolio() {
   return (
@@ -857,7 +1036,7 @@ export function Portfolio() {
       </a>
       <Header />
       <main id="main-content"><Hero /><About /><Skills /><Projects /><Certificates /><Resume /><Contact /></main>
-      <footer className="border-t border-border py-8"><div className="relative z-[2] mx-auto flex max-w-7xl flex-col gap-3 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"><span>© 2026 {profile.name}. Built for what’s next.</span><a href="#home" className="flex items-center gap-2 transition-colors hover:text-foreground">BACK TO TOP <ArrowUpRight className="size-3" /></a></div></footer>
+      <Footer />
     </div>
   );
 }

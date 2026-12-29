@@ -264,21 +264,32 @@ function generateResumePdf(data) {
   pdf.y -= 15.0;
 
   const contacts = [
+    ...(data.contact.phone
+      ? [{ label: data.contact.phone, uri: `tel:${data.contact.phone.replace(/\s+/g, "")}` }]
+      : []),
     { label: data.contact.email, uri: `mailto:${data.contact.email}` },
     { label: data.contact.linkedinDisplay, uri: data.contact.linkedinUrl },
     { label: data.contact.githubDisplay, uri: data.contact.githubUrl },
   ];
-  let cx = MARGIN_X;
+  const contactSize = 9.0;
   const sep = "  |  ";
-  const sepW = textWidth(sep, "F1", 9.5);
+  const sepW = textWidth(sep, "F1", contactSize);
+  let cx = MARGIN_X;
   contacts.forEach((contact, idx) => {
-    const w = textWidth(contact.label, "F1", 9.5);
-    pdf.drawText(cx, pdf.y, contact.label, "F1", 9.5, SLATE);
-    pdf.addLink(cx, pdf.y - 2.0, cx + w, pdf.y + 9.5, contact.uri);
+    const w = textWidth(contact.label, "F1", contactSize);
+    const neededW = w + (idx < contacts.length - 1 ? sepW : 0);
+    if (cx > MARGIN_X && cx + w > PAGE_W - MARGIN_X) {
+      pdf.y -= 13.0;
+      cx = MARGIN_X;
+    }
+    pdf.drawText(cx, pdf.y, contact.label, "F1", contactSize, SLATE);
+    pdf.addLink(cx, pdf.y - 2.0, cx + w, pdf.y + contactSize, contact.uri);
     cx += w;
-    if (idx < contacts.length - 1) {
-      pdf.drawText(cx, pdf.y, sep, "F1", 9.5, MUTED);
+    if (idx < contacts.length - 1 && cx + sepW <= PAGE_W - MARGIN_X) {
+      pdf.drawText(cx, pdf.y, sep, "F1", contactSize, MUTED);
       cx += sepW;
+    } else if (idx < contacts.length - 1 && neededW > PAGE_W - MARGIN_X) {
+      cx = PAGE_W;
     }
   });
 
