@@ -7,12 +7,14 @@ export const Route = createFileRoute("/")({
       { title: "Ayush Agarwal — CS Student & Aspiring Software Developer" },
       {
         name: "description",
-        content: "Portfolio of a second-year BTech Computer Science student interested in software and web development.",
+        content:
+          "Portfolio of Ayush Agarwal, a second-year B.Tech Computer Science student at Galgotias University interested in software development and backend fundamentals.",
       },
       { property: "og:title", content: "Ayush Agarwal — CS Student & Aspiring Software Developer" },
       {
         property: "og:description",
-        content: "Explore my skills, projects, education, certificates, and resume for internship opportunities.",
+        content:
+          "Explore Ayush Agarwal's education, technical skills, projects, certifications, and resume.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -66,9 +66,15 @@
   * {
     border-color: var(--color-border);
   }
+
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     margin: 0;
@@ -79,6 +85,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
   ::selection {
     background: var(--color-accent);
     color: var(--color-accent-foreground);
@@ -98,6 +105,7 @@
 
 @utility no-scrollbar {
   scrollbar-width: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
@@ -108,6 +116,7 @@
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -118,6 +127,7 @@
   .reveal {
     animation: reveal-up 550ms ease-out both;
   }
+
   .reveal-delay {
     animation-delay: 110ms;
   }

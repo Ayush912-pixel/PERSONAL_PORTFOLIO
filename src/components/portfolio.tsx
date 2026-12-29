@@ -44,10 +44,10 @@ const navItems = ["Home", "About", "Skills", "Projects", "Certificates", "Resume
 
 function SectionHeading({ kicker, title, action }: { kicker: string; title: string; action?: ReactNode }) {
   return (
-    <div className="mb-8 flex items-end justify-between gap-6">
+    <div className="mb-8 flex items-end justify-between gap-4 sm:gap-6">
       <div>
         <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">
-          <span className="h-px w-6 bg-primary" /> {kicker}
+          <span className="h-px w-6 bg-primary" aria-hidden="true" /> {kicker}
         </p>
         <h2 className="font-display text-3xl font-extrabold tracking-normal text-foreground sm:text-4xl">{title}</h2>
       </div>
@@ -128,7 +128,7 @@ function Header() {
         <a
           href="#home"
           onClick={() => setActiveSection("home")}
-          className="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-primary"
+          className="inline-flex items-center gap-2.5 rounded-sm font-display text-base font-bold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Ayush Agarwal — back to top"
         >
           <span
@@ -142,7 +142,7 @@ function Header() {
             <span className="text-primary">.</span>
           </span>
         </a>
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-4 md:flex lg:gap-6" aria-label="Main navigation">
           {navItems.map((item) => {
             const id = item.toLowerCase();
             const isActive = activeSection === id;
@@ -152,7 +152,7 @@ function Header() {
                 href={`#${id}`}
                 onClick={() => setActiveSection(id)}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative py-1 text-sm font-medium transition-colors ${
+                className={`relative rounded-sm py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -197,7 +197,7 @@ function Header() {
                   setOpen(false);
                 }}
                 aria-current={isActive ? "true" : undefined}
-                className={`block border-b border-border/60 py-3 text-sm font-medium last:border-0 ${
+                className={`block border-b border-border/60 py-3 text-sm font-medium last:border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -261,7 +261,7 @@ function Hero() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Github className="size-4" aria-hidden="true" />
               GitHub
@@ -270,14 +270,14 @@ function Hero() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Linkedin className="size-4" aria-hidden="true" />
               LinkedIn
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Mail className="size-4" aria-hidden="true" />
               Email
@@ -301,7 +301,7 @@ function Hero() {
 
         <a
           href="#about"
-          className="hidden items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-primary lg:absolute lg:bottom-7 lg:left-8 lg:z-10 lg:inline-flex"
+          className="hidden items-center gap-2 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:absolute lg:bottom-7 lg:left-8 lg:z-10 lg:inline-flex"
         >
           Scroll to explore
           <ArrowDown className="size-3.5" aria-hidden="true" />
@@ -714,7 +714,7 @@ function Resume() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="min-w-[172px]">
+              <Button asChild size="lg" className="w-full sm:w-auto sm:min-w-[172px]">
                 <a
                   href={profile.resume}
                   target="_blank"
@@ -729,7 +729,7 @@ function Resume() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="min-w-[188px] bg-white hover:bg-accent"
+                className="w-full bg-white hover:bg-accent sm:w-auto sm:min-w-[188px]"
               >
                 <a
                   href={profile.resume}
