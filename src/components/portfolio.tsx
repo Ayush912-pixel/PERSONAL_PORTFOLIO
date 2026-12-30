@@ -485,12 +485,17 @@ function Projects() {
               >
                 <ProjectVisual type={project.visual} />
                 <div className="flex flex-1 flex-col p-6">
-                  <div>
+                  <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${projectStatusStyles[project.status]}`}
                     >
                       {project.status}
                     </span>
+                    {project.demo ? (
+                      <span className="text-xs font-medium text-emerald-700">
+                        Deployed &amp; Live
+                      </span>
+                    ) : null}
                   </div>
                   <h3 className="mt-3.5 font-display text-xl font-bold leading-snug text-foreground">
                     {project.title}
@@ -523,7 +528,7 @@ function Projects() {
                     {project.demo ? (
                       <Button asChild variant="ghost" size="sm">
                         <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                          Live Demo
+                          Live Website
                           <ArrowUpRight aria-hidden="true" />
                         </a>
                       </Button>

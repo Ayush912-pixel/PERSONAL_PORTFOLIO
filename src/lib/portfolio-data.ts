@@ -99,19 +99,20 @@ export const projects: Project[] = [
   },
   {
     title: "Personal Portfolio",
-    status: "In Progress",
+    status: "Completed",
     description:
-      "A responsive personal portfolio website showcasing my education, technical skills, projects and software development learning journey.",
-    technologies: ["TypeScript", "Lovable", "Antigravity"],
+      "A responsive personal portfolio website built using React, TypeScript, Tailwind CSS and TanStack Start, showcasing technical skills, projects, certificates and a downloadable resume. Developed with version control through GitHub and deployed on Vercel.",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "TanStack Start"],
     github: "https://github.com/Ayush912-pixel/PERSONAL_PORTFOLIO",
+    demo: "https://ayushag-portfolio.vercel.app/",
     visual: "portfolio",
   },
   {
     title: "Student Task Tracker",
-    status: "Planned",
+    status: "In Progress",
     description:
-      "A planned beginner-friendly project for organizing student assignments, priorities and deadlines.",
-    technologies: ["HTML", "CSS", "JavaScript"],
+      "A task management application currently under development using Java, HTML and CSS, with planned JDBC-based database integration for storing and managing task information.",
+    technologies: ["Java", "HTML", "CSS", "JDBC (Java Database Connectivity)"],
     deploymentNote: "Coming soon",
     visual: "tasks",
   },
