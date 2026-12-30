@@ -69,8 +69,8 @@ export const resumeData: ResumeData = {
   contact: {
     phone: "+91 91292 79547",
     email: "ayush17536@gmail.com",
-    linkedinUrl: "https://www.linkedin.com/in/ayush-agarwal17532",
-    linkedinDisplay: "linkedin.com/in/ayush-agarwal17532",
+    linkedinUrl: "https://www.linkedin.com/in/ayushagarwal-dev",
+    linkedinDisplay: "linkedin.com/in/ayushagarwal-dev",
     githubUrl: "https://github.com/Ayush912-pixel",
     githubDisplay: "github.com/Ayush912-pixel",
     portfolioUrl: "https://ayushag-portfolio.vercel.app/",

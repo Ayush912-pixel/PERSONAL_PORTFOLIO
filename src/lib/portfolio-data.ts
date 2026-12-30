@@ -5,7 +5,7 @@ export const profile = {
   intro:
     "I’m a second-year Computer Science student focused on programming fundamentals, backend development, and building practical software.",
   email: "ayush17536@gmail.com",
-  linkedin: "https://www.linkedin.com/in/ayush-agarwal17532",
+  linkedin: "https://www.linkedin.com/in/ayushagarwal-dev",
   github: "https://github.com/Ayush912-pixel",
   resume: `${import.meta.env.BASE_URL}resume.pdf`,
 };
