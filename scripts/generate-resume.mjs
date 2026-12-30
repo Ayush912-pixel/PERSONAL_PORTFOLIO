@@ -49,7 +49,7 @@ const WINANSI_MAP = new Map([
 const PAGE_W = 595.28; // A4 width in pt
 const PAGE_H = 841.89; // A4 height in pt
 const MARGIN_X = 48.0;
-const BOTTOM_MARGIN = 48.0;
+const BOTTOM_MARGIN = 40.0;
 const CONTENT_W = PAGE_W - 2 * MARGIN_X;
 
 // Colors matching the portfolio (dark navy, restrained indigo, slate grays)
@@ -146,12 +146,12 @@ class PDFBuilder {
     this.annots.push({ rect: [x1, y1, x2, y2], uri });
   }
 
-  drawSectionHeading(title, spaceBefore = 24.0) {
+  drawSectionHeading(title, spaceBefore = 16.0) {
     this.y -= spaceBefore;
-    this.drawText(MARGIN_X, this.y, title.toUpperCase(), "F2", 10.5, NAVY);
-    const ruleY = this.y - 5.0;
+    this.drawText(MARGIN_X, this.y, title.toUpperCase(), "F2", 10.0, NAVY);
+    const ruleY = this.y - 4.5;
     this.drawLine(MARGIN_X, ruleY, PAGE_W - MARGIN_X, ruleY, 0.75, RULE);
-    this.y = ruleY - 16.5;
+    this.y = ruleY - 14.5;
   }
 
   drawWrapped(text, x, maxW, fontKey, size, lineH, color) {
@@ -170,6 +170,19 @@ class PDFBuilder {
       this.drawText(textX, this.y, line, "F1", size, BODY);
       this.y -= lineH;
     }
+  }
+
+  drawBulletLink(label, display, uri, size = 9.5, lineH = 13.5) {
+    const bulletX = MARGIN_X + 6.0;
+    const textX = MARGIN_X + 17.0;
+    const prefix = `${label}: `;
+    const prefixW = textWidth(prefix, "F1", size);
+    const linkW = textWidth(display, "F1", size);
+    this.drawText(bulletX, this.y, "\u2022", "F2", size, INDIGO);
+    this.drawText(textX, this.y, prefix, "F1", size, BODY);
+    this.drawText(textX + prefixW, this.y, display, "F1", size, INDIGO);
+    this.addLink(textX + prefixW, this.y - 2.0, textX + prefixW + linkW, this.y + size, uri);
+    this.y -= lineH;
   }
 
   buildBuffer(metadata) {
@@ -255,13 +268,13 @@ function generateResumePdf(data) {
   const pdf = new PDFBuilder();
 
   // Header
+  pdf.y -= 8;
+  pdf.drawText(MARGIN_X, pdf.y, data.fullName.toUpperCase(), "F2", 23.0, NAVY);
   pdf.y -= 18;
-  pdf.drawText(MARGIN_X, pdf.y, data.fullName.toUpperCase(), "F2", 24.0, NAVY);
-  pdf.y -= 20;
-  pdf.drawText(MARGIN_X, pdf.y, data.title, "F2", 11.0, INDIGO);
-  pdf.y -= 16.0;
-  pdf.drawText(MARGIN_X, pdf.y, data.location, "F1", 9.8, SLATE);
-  pdf.y -= 15.0;
+  pdf.drawText(MARGIN_X, pdf.y, data.title, "F2", 10.5, INDIGO);
+  pdf.y -= 14.5;
+  pdf.drawText(MARGIN_X, pdf.y, data.location, "F1", 9.5, SLATE);
+  pdf.y -= 13.5;
 
   const contacts = [
     ...(data.contact.phone
@@ -270,6 +283,9 @@ function generateResumePdf(data) {
     { label: data.contact.email, uri: `mailto:${data.contact.email}` },
     { label: data.contact.linkedinDisplay, uri: data.contact.linkedinUrl },
     { label: data.contact.githubDisplay, uri: data.contact.githubUrl },
+    ...(data.contact.portfolioUrl && data.contact.portfolioDisplay
+      ? [{ label: data.contact.portfolioDisplay, uri: data.contact.portfolioUrl }]
+      : []),
   ];
   const contactSize = 9.0;
   const sep = "  |  ";
@@ -277,7 +293,6 @@ function generateResumePdf(data) {
   let cx = MARGIN_X;
   contacts.forEach((contact, idx) => {
     const w = textWidth(contact.label, "F1", contactSize);
-    const neededW = w + (idx < contacts.length - 1 ? sepW : 0);
     if (cx > MARGIN_X && cx + w > PAGE_W - MARGIN_X) {
       pdf.y -= 13.0;
       cx = MARGIN_X;
@@ -285,73 +300,80 @@ function generateResumePdf(data) {
     pdf.drawText(cx, pdf.y, contact.label, "F1", contactSize, SLATE);
     pdf.addLink(cx, pdf.y - 2.0, cx + w, pdf.y + contactSize, contact.uri);
     cx += w;
-    if (idx < contacts.length - 1 && cx + sepW <= PAGE_W - MARGIN_X) {
-      pdf.drawText(cx, pdf.y, sep, "F1", contactSize, MUTED);
-      cx += sepW;
-    } else if (idx < contacts.length - 1 && neededW > PAGE_W - MARGIN_X) {
-      cx = PAGE_W;
+    if (idx < contacts.length - 1) {
+      const nextW = textWidth(contacts[idx + 1].label, "F1", contactSize);
+      if (cx + sepW + nextW <= PAGE_W - MARGIN_X) {
+        pdf.drawText(cx, pdf.y, sep, "F1", contactSize, MUTED);
+        cx += sepW;
+      } else {
+        cx = PAGE_W;
+      }
     }
   });
 
-  pdf.y -= 15.0;
+  pdf.y -= 12.0;
   pdf.drawLine(MARGIN_X, pdf.y, PAGE_W - MARGIN_X, pdf.y, 1.25, NAVY);
 
   // Profile
-  pdf.drawSectionHeading("Profile", 24.0);
-  pdf.drawWrapped(data.profile, MARGIN_X, CONTENT_W, "F1", 10.0, 15.5, BODY);
+  pdf.drawSectionHeading("Profile", 17.0);
+  pdf.drawWrapped(data.profile, MARGIN_X, CONTENT_W, "F1", 9.6, 13.8, BODY);
 
   // Education
-  pdf.drawSectionHeading("Education", 22.0);
-  pdf.drawText(MARGIN_X, pdf.y, `${data.education.university}, ${data.education.city}`, "F2", 10.5, NAVY);
-  pdf.drawTextRight(PAGE_W - MARGIN_X, pdf.y, data.education.duration, "F2", 10.0, SLATE);
-  pdf.y -= 16.0;
-  pdf.drawText(MARGIN_X, pdf.y, data.education.degree, "F3", 10.0, BODY);
-  pdf.y -= 15.5;
-  pdf.drawText(MARGIN_X, pdf.y, data.education.cgpa, "F1", 10.0, BODY);
-  pdf.y -= 8.0;
+  pdf.drawSectionHeading("Education", 15.0);
+  pdf.drawText(MARGIN_X, pdf.y, `${data.education.university}, ${data.education.city}`, "F2", 10.2, NAVY);
+  pdf.drawTextRight(PAGE_W - MARGIN_X, pdf.y, data.education.duration, "F2", 9.6, SLATE);
+  pdf.y -= 14.5;
+  pdf.drawText(MARGIN_X, pdf.y, data.education.degree, "F3", 9.6, BODY);
+  pdf.y -= 13.8;
+  pdf.drawText(MARGIN_X, pdf.y, data.education.cgpa, "F1", 9.6, BODY);
+  pdf.y -= 13.8;
 
   // Technical Skills
-  pdf.drawSectionHeading("Technical Skills", 22.0);
+  pdf.drawSectionHeading("Technical Skills", 15.0);
   for (const group of data.skills) {
     const label = `${group.category}: `;
-    const lw = textWidth(label, "F2", 10.0);
-    pdf.drawText(MARGIN_X, pdf.y, label, "F2", 10.0, NAVY);
-    pdf.drawWrapped(group.items.join(", "), MARGIN_X + lw, CONTENT_W - lw, "F1", 10.0, 15.0, BODY);
-    pdf.y -= 4.5;
+    const lw = textWidth(label, "F2", 9.6);
+    pdf.drawText(MARGIN_X, pdf.y, label, "F2", 9.6, NAVY);
+    pdf.drawWrapped(group.items.join(", "), MARGIN_X + lw, CONTENT_W - lw, "F1", 9.6, 13.8, BODY);
+    pdf.y -= 2.5;
   }
 
   // Projects
-  pdf.drawSectionHeading("Projects", 20.0);
+  pdf.drawSectionHeading("Projects", 14.0);
   data.projects.forEach((project, idx) => {
-    pdf.drawText(MARGIN_X, pdf.y, project.title, "F2", 10.5, NAVY);
-    const titleW = textWidth(project.title, "F2", 10.5);
-    pdf.drawText(MARGIN_X + titleW, pdf.y, `  |  ${project.subtitle}`, "F1", 9.8, SLATE);
-    pdf.y -= 15.0;
+    pdf.drawText(MARGIN_X, pdf.y, project.title, "F2", 10.2, NAVY);
+    const titleW = textWidth(project.title, "F2", 10.2);
+    pdf.drawText(MARGIN_X + titleW, pdf.y, `  |  ${project.subtitle}`, "F1", 9.5, SLATE);
+    pdf.y -= 13.5;
 
     const techLabel = `${project.technologiesLabel}: `;
-    const techW = textWidth(techLabel, "F2", 9.5);
-    pdf.drawText(MARGIN_X, pdf.y, techLabel, "F2", 9.5, SLATE);
-    pdf.drawWrapped(project.technologies.join(", "), MARGIN_X + techW, CONTENT_W - techW, "F1", 9.5, 14.0, SLATE);
-    pdf.y -= 2.0;
+    const techW = textWidth(techLabel, "F2", 9.3);
+    pdf.drawText(MARGIN_X, pdf.y, techLabel, "F2", 9.3, SLATE);
+    pdf.drawWrapped(project.technologies.join(", "), MARGIN_X + techW, CONTENT_W - techW, "F1", 9.3, 13.0, SLATE);
+    pdf.y -= 1.5;
 
     for (const bullet of project.bullets) {
-      pdf.drawBullet(bullet, 10.0, 15.0);
+      pdf.drawBullet(bullet, 9.5, 13.5);
+    }
+
+    if (project.liveUrl && project.liveDisplay) {
+      pdf.drawBulletLink(project.liveLabel ?? "Live Website", project.liveDisplay, project.liveUrl, 9.5, 13.5);
     }
 
     if (idx < data.projects.length - 1) {
-      pdf.y -= 12.0;
+      pdf.y -= 8.5;
     }
   });
 
   // Certifications
-  pdf.drawSectionHeading("Certifications", 20.0);
+  pdf.drawSectionHeading("Certifications", 14.0);
   for (const cert of data.certifications) {
-    pdf.drawText(MARGIN_X + 6.0, pdf.y, "\u2022", "F2", 10.0, INDIGO);
-    pdf.drawText(MARGIN_X + 17.0, pdf.y, cert.title, "F2", 10.0, NAVY);
-    const titleW = textWidth(cert.title, "F2", 10.0);
-    pdf.drawText(MARGIN_X + 17.0 + titleW, pdf.y, ` \u2014 ${cert.organization}`, "F1", 10.0, BODY);
-    pdf.drawTextRight(PAGE_W - MARGIN_X, pdf.y, cert.date, "F1", 9.6, SLATE);
-    pdf.y -= 18.5;
+    pdf.drawText(MARGIN_X + 6.0, pdf.y, "\u2022", "F2", 9.6, INDIGO);
+    pdf.drawText(MARGIN_X + 17.0, pdf.y, cert.title, "F2", 9.6, NAVY);
+    const titleW = textWidth(cert.title, "F2", 9.6);
+    pdf.drawText(MARGIN_X + 17.0 + titleW, pdf.y, ` \u2014 ${cert.organization}`, "F1", 9.6, BODY);
+    pdf.drawTextRight(PAGE_W - MARGIN_X, pdf.y, cert.date, "F1", 9.4, SLATE);
+    pdf.y -= 15.5;
   }
 
   if (pdf.y < BOTTOM_MARGIN) {

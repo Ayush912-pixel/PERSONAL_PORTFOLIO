@@ -17,6 +17,9 @@ export interface ResumeProject {
   technologiesLabel: string;
   technologies: string[];
   bullets: string[];
+  liveLabel?: string;
+  liveDisplay?: string;
+  liveUrl?: string;
 }
 
 export interface ResumeCertification {
@@ -38,6 +41,8 @@ export interface ResumeData {
     linkedinDisplay: string;
     githubUrl: string;
     githubDisplay: string;
+    portfolioUrl?: string;
+    portfolioDisplay?: string;
   };
   profile: string;
   education: ResumeEducation;
@@ -68,6 +73,8 @@ export const resumeData: ResumeData = {
     linkedinDisplay: "linkedin.com/in/ayush-agarwal17532",
     githubUrl: "https://github.com/Ayush912-pixel",
     githubDisplay: "github.com/Ayush912-pixel",
+    portfolioUrl: "https://ayushag-portfolio.vercel.app/",
+    portfolioDisplay: "Portfolio: ayushag-portfolio.vercel.app",
   },
   profile:
     "Second-year Computer Science student interested in software development and backend fundamentals. Building programming knowledge through C, C++, Java, Python fundamentals and MySQL, with experience working on a college web development project. Interested in strengthening practical software development skills.",
@@ -113,11 +120,26 @@ export const resumeData: ResumeData = {
     },
     {
       title: "Personal Portfolio Website",
-      subtitle: "In Progress",
-      technologiesLabel: "Technologies and tools",
-      technologies: ["TypeScript", "Lovable", "Antigravity"],
+      subtitle: "Completed / Live",
+      technologiesLabel: "Technologies",
+      technologies: ["React", "TypeScript", "Tailwind CSS", "TanStack Start"],
       bullets: [
-        "Building a responsive personal portfolio to present education, technical skills, projects and certifications.",
+        "Developed and deployed a responsive personal portfolio website using React, TypeScript, Tailwind CSS and TanStack Start.",
+        "Showcased technical skills, projects, certificates and a downloadable resume.",
+        "Used GitHub for version control and Vercel for deployment.",
+      ],
+      liveLabel: "Live Website",
+      liveDisplay: "ayushag-portfolio.vercel.app",
+      liveUrl: "https://ayushag-portfolio.vercel.app/",
+    },
+    {
+      title: "Student Task Tracker",
+      subtitle: "In Progress",
+      technologiesLabel: "Technologies",
+      technologies: ["Java", "HTML", "CSS", "JDBC (Java Database Connectivity)"],
+      bullets: [
+        "Developing a task management application using Java, HTML and CSS.",
+        "Planning JDBC-based database integration to store and manage task information.",
       ],
     },
   ],
