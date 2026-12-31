@@ -217,29 +217,38 @@ function Hero() {
       id="home"
       className="relative overflow-hidden border-b border-border bg-hero pt-16"
     >
-      <div className="relative mx-auto flex max-w-7xl flex-col px-5 sm:px-8 lg:min-h-[680px] lg:h-[min(86svh,760px)] lg:flex-row lg:items-center">
+      <div className="relative mx-auto flex max-w-7xl flex-row items-end px-3.5 sm:px-8 lg:min-h-[680px] lg:h-[min(86svh,760px)] lg:flex-row lg:items-center">
         {/* Left column: editorial intro */}
-        <div className="relative z-10 w-full pt-12 pb-6 sm:pt-16 lg:w-[52%] lg:py-16 lg:pr-10 reveal">
-          <p className="mb-3 font-display text-base font-medium text-muted-foreground sm:text-lg">
+        <div className="relative z-10 w-[58%] min-w-0 pt-5 pb-4 pr-2 sm:w-[56%] sm:py-10 sm:pr-4 lg:w-[52%] lg:py-16 lg:pr-10 reveal">
+          <p className="mb-1 font-display text-xs font-medium text-muted-foreground sm:mb-2.5 sm:text-base lg:mb-3 lg:text-lg">
             Hello, I’m
           </p>
-          <h1 className="font-display text-5xl font-extrabold leading-[1.03] tracking-tight text-foreground sm:text-6xl xl:text-[4.25rem]">
+          <h1 className="font-display text-[clamp(1.5rem,6.8vw,3.1rem)] font-extrabold leading-[1.04] tracking-tight text-foreground sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
             {profile.name}
           </h1>
-          <p className="mt-4 max-w-xl font-display text-lg font-semibold leading-snug text-primary sm:text-xl">
+          <p className="mt-1.5 max-w-xl font-display text-xs font-semibold leading-snug text-primary sm:mt-3 sm:text-base lg:mt-4 lg:text-xl">
             {profile.role}
           </p>
-          <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground sm:text-[1.0625rem]">
+          <p className="mt-2 max-w-lg text-[12px] leading-[1.45] text-muted-foreground sm:mt-4 sm:text-sm sm:leading-6 lg:mt-5 lg:text-[1.0625rem] lg:leading-7">
             {profile.intro}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3 reveal reveal-delay">
-            <Button asChild size="lg">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:mt-6 sm:gap-2.5 lg:mt-8 lg:gap-3 reveal reveal-delay">
+            <Button
+              asChild
+              size="lg"
+              className="h-8 gap-1.5 px-2.5 text-[11px] [&_svg]:size-3.5 sm:h-9 sm:gap-2 sm:px-3.5 sm:text-xs sm:[&_svg]:size-4 lg:h-10 lg:px-8 lg:text-sm"
+            >
               <a href="#projects">
                 View My Projects
                 <ArrowRight aria-hidden="true" />
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg" className="bg-white hover:bg-accent">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-8 gap-1.5 bg-white px-2.5 text-[11px] hover:bg-accent [&_svg]:size-3.5 sm:h-9 sm:gap-2 sm:px-3.5 sm:text-xs sm:[&_svg]:size-4 lg:h-10 lg:px-8 lg:text-sm"
+            >
               <a
                 href={profile.resume}
                 download={resumeData.downloadFilename}
@@ -249,52 +258,57 @@ function Hero() {
                 Download Resume
               </a>
             </Button>
-            <Button asChild variant="ghost" size="lg">
+            <Button
+              asChild
+              variant="ghost"
+              size="lg"
+              className="h-8 gap-1.5 px-2.5 text-[11px] [&_svg]:size-3.5 sm:h-9 sm:gap-2 sm:px-3.5 sm:text-xs sm:[&_svg]:size-4 lg:h-10 lg:px-8 lg:text-sm"
+            >
               <a href="#contact">
                 <Mail aria-hidden="true" />
                 Contact Me
               </a>
             </Button>
           </div>
-          <div className="mt-9 flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-muted-foreground sm:mt-6 sm:gap-x-5 sm:text-sm lg:mt-9 lg:gap-6">
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-1 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-1.5"
             >
-              <Github className="size-4" aria-hidden="true" />
+              <Github className="size-3.5 sm:size-4" aria-hidden="true" />
               GitHub
             </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-1 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-1.5"
             >
-              <Linkedin className="size-4" aria-hidden="true" />
+              <Linkedin className="size-3.5 sm:size-4" aria-hidden="true" />
               LinkedIn
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-1.5 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-1 rounded-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-1.5"
             >
-              <Mail className="size-4" aria-hidden="true" />
+              <Mail className="size-3.5 sm:size-4" aria-hidden="true" />
               Email
             </a>
           </div>
         </div>
 
         {/* Right side: original portrait integrated directly onto the hero canvas */}
-        <div className="pointer-events-none relative z-0 mx-auto -mt-12 w-full max-w-[380px] select-none sm:-mt-16 sm:max-w-[440px] lg:static lg:mt-0 lg:max-w-none lg:flex-1">
-          <div className="flex items-end justify-center lg:absolute lg:inset-y-0 lg:right-[-2%] lg:w-[50%] xl:right-0 xl:w-[50%]">
+        <div className="pointer-events-none relative z-0 -mr-3.5 flex w-[42%] shrink-0 items-end justify-end self-end select-none sm:-mr-8 sm:w-[44%] lg:static lg:mr-0 lg:mt-0 lg:w-auto lg:max-w-none lg:flex-1">
+          <div className="flex w-full items-end justify-end lg:absolute lg:inset-y-0 lg:right-[-2%] lg:w-[50%] xl:right-0 xl:w-[50%]">
             <img
               src={profilePhoto.url}
               alt="Portrait of Ayush Agarwal"
               width={896}
               height={888}
               fetchPriority="high"
-              className="block h-auto w-full max-w-[460px] object-contain object-bottom lg:h-[106%] lg:max-h-[820px] lg:w-auto lg:max-w-none lg:translate-y-[4%] xl:h-[116%] xl:max-h-[890px]"
+              className="block h-auto w-[162%] max-w-none shrink-0 translate-x-[15%] translate-y-[2.5%] object-contain object-bottom min-[360px]:w-[176%] min-[360px]:translate-x-[14%] sm:w-[138%] sm:translate-x-[11%] lg:h-[106%] lg:max-h-[820px] lg:w-auto lg:max-w-none lg:translate-x-0 lg:translate-y-[4%] xl:h-[116%] xl:max-h-[890px]"
             />
           </div>
         </div>
